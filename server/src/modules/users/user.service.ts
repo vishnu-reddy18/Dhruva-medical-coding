@@ -18,13 +18,10 @@ export async function createUser(data: CreateUserInput) {
     throw new Error("Username already exists");
   }
 
-  // Generate a temporary password
   const temporaryPassword = generateTemporaryPassword();
 
-  // Hash the temporary password
   const passwordHash = await hashPassword(temporaryPassword);
 
-  // Create the user
   const user = await prisma.user.create({
     data: {
       username: data.username,
@@ -33,7 +30,6 @@ export async function createUser(data: CreateUserInput) {
     },
   });
 
-  // Return user details along with temporary password
   return {
     user: {
       id: user.id,
@@ -43,6 +39,130 @@ export async function createUser(data: CreateUserInput) {
       mustChangePassword: user.mustChangePassword,
       createdAt: user.createdAt,
     },
+    temporaryPassword,
+  };
+}
+
+export async function getAllUsers() {
+  return prisma.user.findMany({
+    select: {
+      id: true,
+      username: true,
+      displayName: true,
+      isActive: true,
+      loginCount: true,
+      lastLogin: true,
+      createdAt: true,
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+}
+
+export async function getUserById(id: string) {
+  const user = await prisma.user.findUnique({
+    where: {
+      id,
+    },
+    select: {
+      id: true,
+      username: true,
+      displayName: true,
+      isActive: true,
+      mustChangePassword: true,
+      loginCount: true,
+      lastLogin: true,
+      createdAt: true,
+    },
+  });
+
+  if (!user) {
+    throw new Error("User not found");
+  }
+
+  return user;
+}
+export async function updateUser(
+  id: string,
+  data: {
+    username?: string;
+    displayName?: string;
+    isActive?: boolean;
+  },
+) {
+  const existingUser = await prisma.user.findUnique({
+    where: {
+      id,
+    },
+  });
+
+  if (!existingUser) {
+    throw new Error("User not found");
+  }
+
+  // Check if username already exists
+  if (data.username && data.username !== existingUser.username) {
+    const usernameExists = await prisma.user.findUnique({
+      where: {
+        username: data.username,
+      },
+    });
+
+    if (usernameExists) {
+      throw new Error("Username already exists");
+    }
+  }
+
+  const updatedUser = await prisma.user.update({
+    where: {
+      id,
+    },
+    data: {
+      username: data.username,
+      displayName: data.displayName,
+      isActive: data.isActive,
+    },
+    select: {
+      id: true,
+      username: true,
+      displayName: true,
+      isActive: true,
+      mustChangePassword: true,
+      loginCount: true,
+      lastLogin: true,
+      createdAt: true,
+    },
+  });
+
+  return updatedUser;
+}
+export async function resetUserPassword(id: string) {
+  const user = await prisma.user.findUnique({
+    where: {
+      id,
+    },
+  });
+
+  if (!user) {
+    throw new Error("User not found");
+  }
+
+  const temporaryPassword = generateTemporaryPassword();
+
+  const passwordHash = await hashPassword(temporaryPassword);
+
+  await prisma.user.update({
+    where: {
+      id,
+    },
+    data: {
+      passwordHash,
+      mustChangePassword: true,
+    },
+  });
+
+  return {
     temporaryPassword,
   };
 }
