@@ -1,6 +1,10 @@
 import express from "express";
 import cors from "cors";
 
+import adminRoutes from "./modules/admin/admin.routes";
+import userRoutes from "./modules/users/user.routes";
+import authRoutes from "./modules/auth/auth.routes";
+
 const app = express();
 
 app.use(cors());
@@ -11,10 +15,14 @@ app.get("/", (req, res) => {
 });
 
 app.get("/health", (req, res) => {
-  res.status(200).json({
+  res.json({
     success: true,
     message: "Server is healthy",
   });
 });
+
+app.use("/api/v1/admin", adminRoutes);
+app.use("/api/v1/users", userRoutes);
+app.use("/api/v1/auth", authRoutes);
 
 export default app;
