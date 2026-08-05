@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
-import { loginUser } from "./auth.service";
+import { loginUser, changePassword } from "./auth.service";
+import { AuthRequest } from "../../middleware/auth.middleware";
 
 export async function userLogin(req: Request, res: Response) {
   try {
@@ -14,6 +15,35 @@ export async function userLogin(req: Request, res: Response) {
     });
   } catch (error: any) {
     return res.status(401).json({
+      success: false,
+      message: error.message,
+    });
+  }
+}
+
+export async function userChangePassword(req: AuthRequest, res: Response) {
+  try {
+    if (!req.user) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized",
+      });
+    }
+
+    const { oldPassword, newPassword } = req.body;
+
+    const data = await changePassword(
+      req.user.userId,
+      oldPassword,
+      newPassword,
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: data.message,
+    });
+  } catch (error: any) {
+    return res.status(400).json({
       success: false,
       message: error.message,
     });
