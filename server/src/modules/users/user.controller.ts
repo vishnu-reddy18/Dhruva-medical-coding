@@ -5,6 +5,11 @@ import {
   getUserById,
   updateUser,
   resetUserPassword,
+  activateUser,
+  deactivateUser,
+  deleteUser,
+  getUserLoginHistory,
+  searchUsers,
 } from "./user.service";
 export async function createUserController(req: Request, res: Response) {
   try {
@@ -98,6 +103,97 @@ export async function resetUserPasswordController(req: Request, res: Response) {
     });
   } catch (error: any) {
     return res.status(404).json({
+      success: false,
+      message: error.message,
+    });
+  }
+}
+export async function activateUserController(req: Request, res: Response) {
+  try {
+    const id = req.params.id as string;
+
+    const data = await activateUser(id);
+
+    return res.status(200).json({
+      success: true,
+      message: data.message,
+    });
+  } catch (error: any) {
+    return res.status(404).json({
+      success: false,
+      message: error.message,
+    });
+  }
+}
+
+export async function deactivateUserController(req: Request, res: Response) {
+  try {
+    const id = req.params.id as string;
+
+    const data = await deactivateUser(id);
+
+    return res.status(200).json({
+      success: true,
+      message: data.message,
+    });
+  } catch (error: any) {
+    return res.status(404).json({
+      success: false,
+      message: error.message,
+    });
+  }
+}
+export async function deleteUserController(req: Request, res: Response) {
+  try {
+    const id = req.params.id as string;
+
+    const data = await deleteUser(id);
+
+    return res.status(200).json({
+      success: true,
+      message: data.message,
+    });
+  } catch (error: any) {
+    return res.status(404).json({
+      success: false,
+      message: error.message,
+    });
+  }
+}
+export async function getUserLoginHistoryController(
+  req: Request,
+  res: Response,
+) {
+  try {
+    const id = req.params.id as string;
+
+    const history = await getUserLoginHistory(id);
+
+    return res.status(200).json({
+      success: true,
+      count: history.length,
+      data: history,
+    });
+  } catch (error: any) {
+    return res.status(404).json({
+      success: false,
+      message: error.message,
+    });
+  }
+}
+export async function searchUsersController(req: Request, res: Response) {
+  try {
+    const query = (req.query.query as string) || "";
+
+    const users = await searchUsers(query);
+
+    return res.status(200).json({
+      success: true,
+      count: users.length,
+      data: users,
+    });
+  } catch (error: any) {
+    return res.status(500).json({
       success: false,
       message: error.message,
     });

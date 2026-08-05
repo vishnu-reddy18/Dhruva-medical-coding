@@ -2,7 +2,13 @@ import prisma from "../../config/prisma";
 import { comparePassword, hashPassword } from "../../utils/hash";
 import { generateToken } from "../../utils/jwt";
 
-export async function loginUser(username: string, password: string) {
+export async function loginUser(
+  username: string,
+  password: string,
+  ipAddress?: string,
+  browser?: string,
+  device?: string,
+) {
   const user = await prisma.user.findUnique({
     where: {
       username,
@@ -32,6 +38,16 @@ export async function loginUser(username: string, password: string) {
         increment: 1,
       },
       lastLogin: new Date(),
+    },
+  });
+
+  await prisma.loginHistory.create({
+    data: {
+      userId: user.id,
+      ipAddress,
+      browser,
+      device,
+      success: true,
     },
   });
 

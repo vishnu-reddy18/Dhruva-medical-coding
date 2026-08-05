@@ -166,3 +166,143 @@ export async function resetUserPassword(id: string) {
     temporaryPassword,
   };
 }
+export async function activateUser(id: string) {
+  const user = await prisma.user.findUnique({
+    where: {
+      id,
+    },
+  });
+
+  if (!user) {
+    throw new Error("User not found");
+  }
+
+  await prisma.user.update({
+    where: {
+      id,
+    },
+    data: {
+      isActive: true,
+    },
+  });
+
+  return {
+    message: "User activated successfully",
+  };
+}
+
+export async function deactivateUser(id: string) {
+  const user = await prisma.user.findUnique({
+    where: {
+      id,
+    },
+  });
+
+  if (!user) {
+    throw new Error("User not found");
+  }
+
+  await prisma.user.update({
+    where: {
+      id,
+    },
+    data: {
+      isActive: false,
+    },
+  });
+
+  return {
+    message: "User deactivated successfully",
+  };
+}
+export async function deleteUser(id: string) {
+  const user = await prisma.user.findUnique({
+    where: {
+      id,
+    },
+  });
+
+  if (!user) {
+    throw new Error("User not found");
+  }
+
+  // Delete login history first
+  await prisma.loginHistory.deleteMany({
+    where: {
+      userId: id,
+    },
+  });
+
+  // Delete user
+  await prisma.user.delete({
+    where: {
+      id,
+    },
+  });
+
+  return {
+    message: "User deleted successfully",
+  };
+}
+export async function getUserLoginHistory(id: string) {
+  const user = await prisma.user.findUnique({
+    where: {
+      id,
+    },
+  });
+
+  if (!user) {
+    throw new Error("User not found");
+  }
+
+  const history = await prisma.loginHistory.findMany({
+    where: {
+      userId: id,
+    },
+    orderBy: {
+      loginTime: "desc",
+    },
+    select: {
+      id: true,
+      loginTime: true,
+      ipAddress: true,
+      browser: true,
+      device: true,
+      success: true,
+    },
+  });
+
+  return history;
+}
+export async function searchUsers(query: string) {
+  return await prisma.user.findMany({
+    where: {
+      OR: [
+        {
+          username: {
+            contains: query,
+            mode: "insensitive",
+          },
+        },
+        {
+          displayName: {
+            contains: query,
+            mode: "insensitive",
+          },
+        },
+      ],
+    },
+    select: {
+      id: true,
+      username: true,
+      displayName: true,
+      isActive: true,
+      loginCount: true,
+      lastLogin: true,
+      createdAt: true,
+    },
+    orderBy: {
+      displayName: "asc",
+    },
+  });
+}
