@@ -12,6 +12,7 @@ import {
   getUserLoginHistoryController,
   searchUsersController,
 } from "./user.controller";
+
 import { authenticateAdmin } from "../../middleware/auth.middleware";
 
 const router = Router();
@@ -27,18 +28,21 @@ router.get(
   authenticateAdmin,
   getUserLoginHistoryController,
 );
+
 router.get("/:id", authenticateAdmin, getUserByIdController);
 
 router.put("/:id", authenticateAdmin, updateUserController);
 
-router.put(
+router.post(
   "/:id/reset-password",
   authenticateAdmin,
   resetUserPasswordController,
 );
 
-export default router;
 router.patch("/:id/activate", authenticateAdmin, activateUserController);
 
 router.patch("/:id/deactivate", authenticateAdmin, deactivateUserController);
+
 router.delete("/:id", authenticateAdmin, deleteUserController);
+
+export default router;

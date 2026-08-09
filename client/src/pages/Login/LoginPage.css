@@ -1,0 +1,21 @@
+.login-form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 22px;
+}
+
+.admin-link {
+  background: none;
+
+  color: var(--primary);
+
+  font-weight: 600;
+
+  margin-top: 6px;
+}
+
+.admin-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,19 @@
+.transition {
+  transition: 0.25s ease;
+}
+
+.hover-lift {
+  transition: 0.25s;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+}
+
+.hover-scale {
+  transition: 0.25s;
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}

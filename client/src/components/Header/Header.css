@@ -1,0 +1,107 @@
+/* =========================================
+   HEADER
+========================================= */
+
+.admin-header {
+  min-height: 72px;
+
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+
+  padding: 0 35px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  background: rgba(8, 17, 31, 0.35);
+
+  backdrop-filter: blur(12px);
+}
+
+/* =========================================
+   HEADER TITLE
+========================================= */
+
+.header-title h2 {
+  margin: 0;
+
+  color: #f8fafc;
+
+  font-size: 22px;
+
+  font-weight: 700;
+}
+
+/* =========================================
+   ADMIN INFO
+========================================= */
+
+.admin-info {
+  display: flex;
+
+  align-items: center;
+
+  color: #cbd5e1;
+
+  font-size: 14px;
+
+  font-weight: 500;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .admin-header {
+    min-height: 68px;
+
+    padding: 0 24px 0 80px;
+  }
+
+  .header-title h2 {
+    font-size: 20px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .admin-header {
+    min-height: 64px;
+
+    padding: 0 16px 0 70px;
+  }
+
+  .header-title h2 {
+    font-size: 19px;
+  }
+
+  .admin-info {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+  .admin-header {
+    padding-left: 65px;
+  }
+
+  .header-title h2 {
+    font-size: 18px;
+  }
+
+  .admin-info {
+    font-size: 12px;
+  }
+}

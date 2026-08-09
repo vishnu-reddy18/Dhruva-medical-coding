@@ -1,0 +1,111 @@
+.edit-user-modal {
+  width: 100%;
+
+  max-width: 480px;
+
+  padding: 28px;
+
+  border-radius: 20px;
+
+  background: #0f172a;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+.edit-status-row {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 16px;
+
+  margin-top: 6px;
+
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.edit-status-row strong {
+  display: block;
+
+  color: #e2e8f0;
+
+  font-size: 13px;
+}
+
+.edit-status-row p {
+  margin-top: 5px;
+
+  color: #64748b;
+
+  font-size: 11px;
+}
+
+.status-switch {
+  position: relative;
+
+  width: 44px;
+
+  height: 24px;
+
+  flex-shrink: 0;
+
+  cursor: pointer;
+}
+
+.status-switch input {
+  opacity: 0;
+
+  width: 0;
+
+  height: 0;
+}
+
+.status-slider {
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: 999px;
+
+  background: #334155;
+
+  transition: 0.25s ease;
+}
+
+.status-slider::before {
+  content: "";
+
+  position: absolute;
+
+  width: 18px;
+
+  height: 18px;
+
+  left: 3px;
+
+  top: 3px;
+
+  border-radius: 50%;
+
+  background: white;
+
+  transition: 0.25s ease;
+}
+
+.status-switch input:checked + .status-slider {
+  background: #2563eb;
+}
+
+.status-switch input:checked + .status-slider::before {
+  transform: translateX(20px);
+}

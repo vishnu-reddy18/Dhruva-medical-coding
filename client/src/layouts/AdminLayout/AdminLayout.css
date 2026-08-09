@@ -1,0 +1,73 @@
+/* =========================================
+   ADMIN LAYOUT
+========================================= */
+
+.admin-container {
+  margin-left: 280px;
+
+  min-height: 100vh;
+
+  width: calc(100% - 280px);
+
+  box-sizing: border-box;
+}
+
+.admin-content {
+  padding: 35px;
+
+  width: 100%;
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   LARGE LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .admin-container {
+    margin-left: 250px;
+
+    width: calc(100% - 250px);
+  }
+
+  .admin-content {
+    padding: 28px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .admin-container {
+    margin-left: 0;
+
+    width: 100%;
+  }
+
+  .admin-content {
+    padding: 24px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .admin-content {
+    padding: 18px 14px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+  .admin-content {
+    padding: 15px 12px;
+  }
+}

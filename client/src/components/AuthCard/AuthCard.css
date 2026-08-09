@@ -1,0 +1,39 @@
+.auth-card {
+  width: 450px;
+
+  padding: 10px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 28px;
+}
+
+.brand {
+  text-align: center;
+}
+
+.brand h1 {
+  color: white;
+
+  font-size: 34px;
+
+  font-weight: 700;
+}
+
+.brand span {
+  color: #60a5fa;
+
+  letter-spacing: 2px;
+
+  font-size: 13px;
+}
+
+.auth-title {
+  text-align: center;
+}
+
+.auth-title h2 {
+  margin-bottom: 8px;
+}

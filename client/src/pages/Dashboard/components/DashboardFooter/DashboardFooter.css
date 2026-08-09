@@ -1,0 +1,47 @@
+.dashboard-footer {
+  margin-top: 35px;
+
+  padding: 22px 5px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  color: var(--text-secondary);
+
+  font-size: 12px;
+}
+
+.dashboard-footer-brand {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+.dashboard-footer-brand strong {
+  color: #cbd5e1;
+
+  font-weight: 600;
+}
+
+.dashboard-footer-brand span {
+  color: #64748b;
+}
+
+.dashboard-footer-info {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+}
+
+.dashboard-footer-info span {
+  color: #64748b;
+}

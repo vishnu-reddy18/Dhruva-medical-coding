@@ -1,0 +1,51 @@
+.input-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.input-group label{
+
+    color:white;
+
+    font-weight:500;
+
+}
+
+.input-group input{
+
+    padding:15px;
+
+    background:rgba(255,255,255,.03);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:14px;
+
+    color:white;
+
+    transition:.25s;
+
+}
+
+.input-group input::placeholder{
+
+    color:#94A3B8;
+
+}
+
+.input-group input:focus{
+
+    border-color:#3B82F6;
+
+    background:rgba(255,255,255,.05);
+
+    box-shadow:
+
+        0 0 0 4px rgba(37,99,235,.15);
+
+}

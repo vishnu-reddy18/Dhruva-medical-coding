@@ -1,0 +1,115 @@
+.delete-user-modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 460px;
+
+  padding: 30px;
+
+  border-radius: 20px;
+
+  background: #0f172a;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+}
+
+.delete-user-icon {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 20px;
+
+  border-radius: 16px;
+
+  background: rgba(239, 68, 68, 0.12);
+
+  color: #f87171;
+}
+
+.delete-user-header h2 {
+  margin: 0;
+
+  color: #f8fafc;
+
+  font-size: 22px;
+}
+
+.delete-user-header p {
+  margin-top: 8px;
+
+  color: #94a3b8;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+.delete-user-header strong {
+  color: #e2e8f0;
+}
+
+.delete-user-warning {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  margin-top: 22px;
+
+  padding: 14px;
+
+  border-radius: 12px;
+
+  background: rgba(239, 68, 68, 0.08);
+
+  border: 1px solid rgba(239, 68, 68, 0.15);
+
+  color: #fca5a5;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+.delete-user-warning svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+.delete-modal-button {
+  border: none;
+
+  padding: 11px 18px;
+
+  border-radius: 9px;
+
+  background: #ef4444;
+
+  color: white;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.delete-modal-button:hover {
+  background: #dc2626;
+}
+
+.delete-modal-button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}

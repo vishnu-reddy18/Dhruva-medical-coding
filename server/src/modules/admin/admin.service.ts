@@ -32,3 +32,31 @@ export async function loginAdmin(username: string, password: string) {
     },
   };
 }
+export async function getDashboardStats() {
+  const totalUsers = await prisma.user.count();
+
+  const activeUsers = await prisma.user.count({
+    where: {
+      isActive: true,
+    },
+  });
+
+  const inactiveUsers = await prisma.user.count({
+    where: {
+      isActive: false,
+    },
+  });
+
+  const pendingPasswordChanges = await prisma.user.count({
+    where: {
+      mustChangePassword: true,
+    },
+  });
+
+  return {
+    totalUsers,
+    activeUsers,
+    inactiveUsers,
+    pendingPasswordChanges,
+  };
+}

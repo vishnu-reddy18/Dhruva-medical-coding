@@ -1,0 +1,23 @@
+.dashboard-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 40px;
+}
+
+.dashboard-header h1 {
+  font-size: 38px;
+}
+
+.dashboard-header p {
+  margin-top: 8px;
+}
+
+.dashboard-date {
+  color: var(--text-secondary);
+
+  font-size: 15px;
+}

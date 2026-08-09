@@ -1,0 +1,380 @@
+/* =========================================================
+   APP BACKGROUND
+========================================================= */
+
+/* =========================================================
+   GRADIENT
+========================================================= */
+
+.bg-gradient {
+  position: fixed;
+
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(37, 99, 235, 0.18),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(29, 78, 216, 0.15),
+      transparent 35%
+    ),
+    linear-gradient(180deg, #030712, #08111f, #050b18);
+
+  z-index: -5;
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.bg-grid {
+  position: fixed;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+
+  background-size: 40px 40px;
+
+  pointer-events: none;
+
+  z-index: -4;
+}
+
+/* =========================================================
+   GLOW
+========================================================= */
+
+.bg-glow {
+  position: fixed;
+
+  width: 700px;
+  height: 700px;
+
+  border-radius: 50%;
+
+  filter: blur(120px);
+
+  opacity: 0.12;
+
+  pointer-events: none;
+
+  animation: floatGlow 12s ease-in-out infinite;
+
+  z-index: -3;
+}
+
+/* ---------- Glow 1 ---------- */
+
+.glow-1 {
+  top: -250px;
+
+  right: -200px;
+
+  background: #2563eb;
+}
+
+/* ---------- Glow 2 ---------- */
+
+.glow-2 {
+  bottom: -250px;
+
+  left: -200px;
+
+  background: #1d4ed8;
+
+  animation-delay: 6s;
+}
+
+/* =========================================================
+   MEDICAL CODING WATERMARK
+========================================================= */
+
+.bg-watermark {
+  position: fixed;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+
+  overflow: hidden;
+
+  z-index: -2;
+}
+
+/* =========================================================
+   INDIVIDUAL DIAGNOSIS
+========================================================= */
+
+.watermark-diagnosis {
+  position: absolute;
+
+  width: 270px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+  white-space: nowrap;
+
+  user-select: none;
+
+  /*
+    All diagnosis blocks have the
+    SAME direction.
+  */
+
+  transform: rotate(-12deg);
+
+  transform-origin: center;
+
+  opacity: 0.055;
+}
+
+/* =========================================================
+   ICD CODE
+========================================================= */
+
+.watermark-code {
+  display: block;
+
+  color: #60a5fa;
+
+  font-size: 40px;
+
+  line-height: 1;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  text-shadow: 0 0 20px rgba(37, 99, 235, 0.2);
+}
+
+/* =========================================================
+   DIAGNOSIS DESCRIPTION
+========================================================= */
+
+.watermark-description {
+  display: block;
+
+  color: #93c5fd;
+
+  font-size: 15px;
+
+  line-height: 1.3;
+
+  font-weight: 500;
+
+  letter-spacing: 0.3px;
+}
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+.bg-particles {
+  position: fixed;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  z-index: -3;
+}
+
+.bg-particles span {
+  position: absolute;
+
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: #60a5fa;
+
+  opacity: 0.3;
+
+  animation: particle linear infinite;
+}
+
+/* =========================================================
+   PARTICLE ANIMATION
+========================================================= */
+
+@keyframes particle {
+  from {
+    transform: translateY(0);
+
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+
+  to {
+    transform: translateY(-120px);
+
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   GLOW ANIMATION
+========================================================= */
+
+@keyframes floatGlow {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(40px, -20px);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* =========================================================
+   LARGE LAPTOP
+========================================================= */
+
+@media (max-width: 1200px) {
+  .watermark-diagnosis {
+    width: 250px;
+  }
+
+  .watermark-code {
+    font-size: 36px;
+  }
+
+  .watermark-description {
+    font-size: 14px;
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .bg-grid {
+    background-size: 35px 35px;
+  }
+
+  .bg-glow {
+    width: 550px;
+
+    height: 550px;
+
+    filter: blur(100px);
+  }
+
+  .watermark-diagnosis {
+    width: 230px;
+
+    opacity: 0.045;
+  }
+
+  .watermark-code {
+    font-size: 32px;
+  }
+
+  .watermark-description {
+    font-size: 13px;
+  }
+
+  .bg-particles span {
+    width: 2px;
+
+    height: 2px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .bg-grid {
+    background-size: 30px 30px;
+  }
+
+  .bg-glow {
+    width: 420px;
+
+    height: 420px;
+
+    filter: blur(85px);
+
+    opacity: 0.09;
+  }
+
+  .watermark-diagnosis {
+    width: 200px;
+
+    opacity: 0.035;
+  }
+
+  .watermark-code {
+    font-size: 27px;
+
+    letter-spacing: 1px;
+  }
+
+  .watermark-description {
+    font-size: 12px;
+  }
+
+  .bg-particles span {
+    width: 2px;
+
+    height: 2px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .bg-grid {
+    background-size: 26px 26px;
+  }
+
+  .bg-glow {
+    width: 350px;
+
+    height: 350px;
+
+    filter: blur(70px);
+  }
+
+  .watermark-diagnosis {
+    width: 175px;
+  }
+
+  .watermark-code {
+    font-size: 23px;
+  }
+
+  .watermark-description {
+    font-size: 11px;
+  }
+}

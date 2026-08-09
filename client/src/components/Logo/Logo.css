@@ -1,0 +1,33 @@
+.logo{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.logo img{
+
+    object-fit:contain;
+
+}
+
+.logo-small img{
+
+    width:60px;
+
+}
+
+.logo-medium img{
+
+    width:110px;
+
+}
+
+.logo-large img{
+
+    width:180px;
+
+}

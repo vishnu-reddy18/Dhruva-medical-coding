@@ -44,3 +44,39 @@ export async function getDashboardStats() {
     newUsersToday,
   };
 }
+export async function getRecentLogins() {
+  return prisma.loginHistory.findMany({
+    orderBy: {
+      loginTime: "desc",
+    },
+
+    take: 10,
+
+    include: {
+      user: {
+        select: {
+          username: true,
+          displayName: true,
+        },
+      },
+    },
+  });
+}
+export async function getAllLoginHistory() {
+  return prisma.loginHistory.findMany({
+    orderBy: {
+      loginTime: "desc",
+    },
+
+    take: 100,
+
+    include: {
+      user: {
+        select: {
+          username: true,
+          displayName: true,
+        },
+      },
+    },
+  });
+}

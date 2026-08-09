@@ -104,3 +104,78 @@ export async function changePassword(
     message: "Password changed successfully",
   };
 }
+export async function loginAdmin(username: string, password: string) {
+  const admin = await prisma.admin.findUnique({
+    where: {
+      username,
+    },
+  });
+
+  if (!admin) {
+    throw new Error("Invalid username or password");
+  }
+
+  const validPassword = await comparePassword(password, admin.passwordHash);
+
+  if (!validPassword) {
+    throw new Error("Invalid username or password");
+  }
+
+  const token = generateToken({
+    adminId: admin.id,
+    username: admin.username,
+  });
+
+  return {
+    token,
+
+    admin: {
+      id: admin.id,
+      username: admin.username,
+    },
+  };
+}
+export async function changeAdminPassword(
+  adminId: string,
+  oldPassword: string,
+  newPassword: string,
+) {
+  const admin = await prisma.admin.findUnique({
+    where: {
+      id: adminId,
+    },
+  });
+
+  if (!admin) {
+    throw new Error("Admin not found");
+  }
+
+  const validPassword = await comparePassword(oldPassword, admin.passwordHash);
+
+  if (!validPassword) {
+    throw new Error("Current password is incorrect");
+  }
+
+  if (oldPassword === newPassword) {
+    throw new Error("New password must be different from the current password");
+  }
+
+  if (newPassword.length < 8) {
+    throw new Error("New password must contain at least 8 characters");
+  }
+
+  const passwordHash = await hashPassword(newPassword);
+
+  await prisma.admin.update({
+    where: {
+      id: admin.id,
+    },
+    data: {
+      passwordHash,
+    },
+  });
+
+  return {
+    message: "Admin password changed successfully",
+  };
+}

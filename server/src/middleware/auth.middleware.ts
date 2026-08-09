@@ -18,7 +18,7 @@ export interface AuthRequest extends Request {
 export function authenticateAdmin(
   req: AuthRequest,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) {
   try {
     const authHeader = req.headers.authorization;
@@ -40,11 +40,21 @@ export function authenticateAdmin(
     }
 
     const decoded = jwt.verify(token, JWT_SECRET) as {
-      adminId: string;
+      adminId?: string;
       username: string;
     };
 
-    req.admin = decoded;
+    if (!decoded.adminId) {
+      return res.status(403).json({
+        success: false,
+        message: "Admin access required",
+      });
+    }
+
+    req.admin = {
+      adminId: decoded.adminId,
+      username: decoded.username,
+    };
 
     next();
   } catch {
@@ -58,7 +68,7 @@ export function authenticateAdmin(
 export function authenticateUser(
   req: AuthRequest,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) {
   try {
     const authHeader = req.headers.authorization;
@@ -80,11 +90,21 @@ export function authenticateUser(
     }
 
     const decoded = jwt.verify(token, JWT_SECRET) as {
-      userId: string;
+      userId?: string;
       username: string;
     };
 
-    req.user = decoded;
+    if (!decoded.userId) {
+      return res.status(403).json({
+        success: false,
+        message: "User access required",
+      });
+    }
+
+    req.user = {
+      userId: decoded.userId,
+      username: decoded.username,
+    };
 
     next();
   } catch {
