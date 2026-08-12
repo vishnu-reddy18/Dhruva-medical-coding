@@ -1,165 +1,639 @@
 .admin-materials-page {
   width: 100%;
-  padding: 32px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px;
   box-sizing: border-box;
 }
 
+/* ==========================================
+   HEADER
+   ========================================== */
+
 .admin-materials-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
   margin-bottom: 28px;
 }
 
-.admin-materials-title {
+.admin-materials-header-icon {
+  width: 52px;
+  height: 52px;
+
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 14px;
+
+  background: #eff6ff;
+  color: #2563eb;
 }
 
-.admin-materials-title h1 {
+.admin-materials-header h1 {
   margin: 0;
+
+  color: #0f172a;
+
   font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
 }
 
 .admin-materials-header p {
-  margin: 10px 0 0;
-  color: #64748b;
-}
+  margin: 7px 0 0;
 
-.admin-materials-message {
-  padding: 14px 18px;
-  margin-bottom: 20px;
-  border-radius: 10px;
+  color: #64748b;
+
   font-size: 14px;
 }
 
-.admin-materials-message.error {
-  background: #fef2f2;
-  color: #b91c1c;
-}
+/* ==========================================
+   MESSAGES
+   ========================================== */
 
-.admin-materials-message.success {
-  background: #f0fdf4;
-  color: #15803d;
-}
-
-.upload-card,
-.materials-list-section {
-  padding: 24px;
-  margin-bottom: 24px;
-
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-}
-
-.section-heading {
+.admin-material-message {
   display: flex;
   align-items: center;
   gap: 10px;
 
-  margin-bottom: 22px;
+  padding: 13px 16px;
+
+  margin-bottom: 20px;
+
+  border-radius: 11px;
+
+  font-size: 14px;
+  font-weight: 500;
 }
 
-.section-heading h2 {
-  margin: 0;
+.admin-material-message span {
+  flex: 1;
+}
+
+.admin-material-message button {
+  width: 26px;
+  height: 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: transparent;
+
   font-size: 20px;
-  color: #0f172a;
+  line-height: 1;
+
+  cursor: pointer;
 }
 
-.form-group {
+.admin-material-message.error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.admin-material-message.error button {
+  color: #b91c1c;
+}
+
+.admin-material-message.success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+}
+
+.admin-material-message.success button {
+  color: #15803d;
+}
+
+/* ==========================================
+   COMMON CARD
+   ========================================== */
+
+.admin-upload-card,
+.admin-materials-section {
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+/* ==========================================
+   SECTION HEADER
+   ========================================== */
+
+.admin-section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 22px 24px;
+
+  border-bottom: 1px solid #eef2f7;
+}
+
+.admin-section-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.admin-section-header h2 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.admin-section-header p {
+  margin: 4px 0 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+/* ==========================================
+   UPLOAD FORM
+   ========================================== */
+
+.admin-upload-form {
+  padding: 24px;
+}
+
+.admin-form-group {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
 
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
-.form-group label {
-  font-size: 14px;
-  font-weight: 600;
+.admin-form-group label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
   color: #334155;
+
+  font-size: 13px;
+  font-weight: 650;
 }
 
-.form-group input,
-.form-group textarea {
+.admin-form-group label span {
+  color: #dc2626;
+}
+
+.admin-form-group label small {
+  margin-left: 4px;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.admin-form-group input[type="text"],
+.admin-form-group textarea {
   width: 100%;
+
   box-sizing: border-box;
 
-  padding: 11px 13px;
+  padding: 12px 14px;
 
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  color: #0f172a;
 
   font-family: inherit;
   font-size: 14px;
 
   outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.form-group textarea {
+.admin-form-group input[type="text"]::placeholder,
+.admin-form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+.admin-form-group input[type="text"]:focus,
+.admin-form-group textarea:focus {
+  border-color: #2563eb;
+
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.admin-form-group textarea {
+  min-height: 105px;
+
   resize: vertical;
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: #2563eb;
+.admin-form-group input:disabled,
+.admin-form-group textarea:disabled {
+  background: #f8fafc;
+  cursor: not-allowed;
 }
 
-.selected-file {
+/* ==========================================
+   FILE PICKER
+   ========================================== */
+
+.hidden-file-input {
+  display: none;
+}
+
+.pdf-drop-zone {
+  width: 100%;
+  min-height: 170px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 25px;
+
+  border: 1.5px dashed #bfdbfe;
+  border-radius: 13px;
+
+  background: #f8fbff;
+  color: #334155;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.pdf-drop-zone:hover {
+  border-color: #60a5fa;
+  background: #f1f7ff;
+}
+
+.pdf-drop-zone:active {
+  transform: scale(0.995);
+}
+
+.pdf-drop-zone:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pdf-upload-icon {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 3px;
+
+  border-radius: 14px;
+
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.pdf-drop-zone strong {
+  color: #1e293b;
+
+  font-size: 14px;
+}
+
+.pdf-drop-zone span {
   color: #64748b;
+
   font-size: 13px;
 }
 
-.upload-button {
-  display: inline-flex;
+.pdf-drop-zone small {
+  margin-top: 3px;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+}
+
+/* ==========================================
+   SELECTED PDF
+   ========================================== */
+
+.selected-pdf {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-height: 72px;
+
+  padding: 12px 14px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+
+  background: #f8fbff;
+}
+
+.selected-pdf-icon {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
 
-  padding: 11px 18px;
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.selected-pdf-info {
+  min-width: 0;
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.selected-pdf-info strong {
+  overflow: hidden;
+
+  color: #1e293b;
+
+  font-size: 13px;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selected-pdf-info span {
+  color: #64748b;
+
+  font-size: 12px;
+}
+
+.remove-file-btn {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
 
   border: none;
   border-radius: 8px;
 
-  background: #2563eb;
-  color: #ffffff;
+  background: #fee2e2;
+  color: #dc2626;
 
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 20px;
 
   cursor: pointer;
 }
 
-.upload-button:hover {
+.remove-file-btn:hover {
+  background: #fecaca;
+}
+
+/* ==========================================
+   PROGRESS
+   ========================================== */
+
+.upload-progress {
+  margin-bottom: 20px;
+
+  padding: 15px 16px;
+
+  border: 1px solid #dbeafe;
+  border-radius: 11px;
+
+  background: #f8fbff;
+}
+
+.upload-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 9px;
+
+  color: #475569;
+
+  font-size: 12px;
+}
+
+.upload-progress-top strong {
+  color: #2563eb;
+}
+
+.upload-progress-track {
+  width: 100%;
+  height: 7px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: #dbeafe;
+}
+
+.upload-progress-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #2563eb;
+
+  transition: width 0.25s ease;
+}
+
+.upload-progress small {
+  display: block;
+
+  margin-top: 8px;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+}
+
+/* ==========================================
+   UPLOAD FOOTER
+   ========================================== */
+
+.upload-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding-top: 4px;
+}
+
+.upload-form-footer > span {
+  color: #94a3b8;
+
+  font-size: 12px;
+}
+
+.upload-material-btn {
+  min-height: 42px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 18px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 13px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.upload-material-btn:hover:not(:disabled) {
   background: #1d4ed8;
 }
 
-.upload-button:disabled {
-  opacity: 0.65;
+.upload-material-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.upload-material-btn:disabled {
+  opacity: 0.55;
   cursor: not-allowed;
 }
+
+/* ==========================================
+   MATERIALS SECTION
+   ========================================== */
+
+.admin-materials-section {
+  margin-top: 24px;
+}
+
+.materials-header {
+  position: relative;
+}
+
+.materials-count {
+  min-width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: auto;
+
+  padding: 0 8px;
+
+  box-sizing: border-box;
+
+  border-radius: 9px;
+
+  background: #eff6ff;
+  color: #2563eb;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   MATERIAL LIST
+   ========================================== */
 
 .admin-materials-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+
+  gap: 10px;
+
+  padding: 18px 24px 24px;
 }
 
-.admin-material-row {
+.admin-material-card {
   display: flex;
   align-items: center;
-  gap: 16px;
 
-  padding: 16px;
+  gap: 14px;
+
+  padding: 15px;
 
   border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border-radius: 12px;
+
+  background: #ffffff;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.admin-material-icon {
-  flex-shrink: 0;
+.admin-material-card:hover {
+  border-color: #cbd5e1;
 
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.admin-material-file-icon {
   width: 46px;
   height: 46px;
 
@@ -167,88 +641,170 @@
   align-items: center;
   justify-content: center;
 
-  border-radius: 10px;
+  flex-shrink: 0;
+
+  border-radius: 11px;
 
   background: #eff6ff;
   color: #2563eb;
 }
 
-.admin-material-info {
+.admin-material-details {
   flex: 1;
   min-width: 0;
 }
 
-.admin-material-info h3 {
-  margin: 0 0 5px;
+.admin-material-details h3 {
+  margin: 0 0 4px;
 
-  font-size: 16px;
+  overflow: hidden;
+
   color: #0f172a;
+
+  font-size: 14px;
+  font-weight: 650;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.admin-material-info p {
-  margin: 0 0 5px;
+.admin-material-details p {
+  margin: 0 0 8px;
+
+  overflow: hidden;
 
   color: #64748b;
-  font-size: 13px;
-}
 
-.admin-material-info span {
-  color: #94a3b8;
   font-size: 12px;
 
-  word-break: break-word;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.delete-material-button {
-  flex-shrink: 0;
-
-  width: 40px;
-  height: 40px;
-
+.admin-material-meta {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+}
+
+.admin-material-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.admin-material-meta span + span::before {
+  content: "•";
+
+  margin-right: 4px;
+
+  color: #cbd5e1;
+}
+
+.delete-material-btn {
+  min-height: 36px;
+
+  display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  border: none;
+  gap: 7px;
+
+  flex-shrink: 0;
+
+  padding: 0 12px;
+
+  border: 1px solid #fecaca;
   border-radius: 8px;
 
-  background: #fef2f2;
+  background: #fffafa;
   color: #dc2626;
+
+  font-family: inherit;
+
+  font-size: 12px;
+  font-weight: 600;
 
   cursor: pointer;
 }
 
-.delete-material-button:hover {
-  background: #fee2e2;
+.delete-material-btn:hover:not(:disabled) {
+  background: #fef2f2;
+  border-color: #fca5a5;
 }
 
-.delete-material-button:disabled {
-  opacity: 0.5;
+.delete-material-btn:disabled {
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
-.materials-admin-loading,
-.materials-admin-empty {
-  min-height: 180px;
+/* ==========================================
+   LOADING / EMPTY
+   ========================================== */
+
+.materials-loading,
+.materials-empty {
+  min-height: 230px;
 
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 
+  padding: 30px;
+
   text-align: center;
 
   color: #64748b;
 }
 
-.materials-admin-empty h3 {
-  margin: 12px 0 5px;
-  color: #334155;
+.materials-loading p {
+  margin: 12px 0 0;
+
+  font-size: 13px;
 }
 
-.materials-admin-empty p {
-  margin: 0;
+.empty-icon {
+  width: 60px;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 12px;
+
+  border-radius: 16px;
+
+  background: #f1f5f9;
+  color: #64748b;
 }
+
+.materials-empty h3 {
+  margin: 0 0 5px;
+
+  color: #334155;
+
+  font-size: 16px;
+}
+
+.materials-empty p {
+  margin: 0;
+
+  color: #94a3b8;
+
+  font-size: 13px;
+}
+
+/* ==========================================
+   SPINNER
+   ========================================== */
 
 .button-spinner {
   animation: admin-material-spin 1s linear infinite;
@@ -260,21 +816,145 @@
   }
 }
 
+/* ==========================================
+   TABLET
+   ========================================== */
+
 @media (max-width: 768px) {
   .admin-materials-page {
+    padding: 22px 18px;
+  }
+
+  .admin-materials-header {
+    margin-bottom: 22px;
+  }
+
+  .admin-materials-header h1 {
+    font-size: 25px;
+  }
+
+  .admin-upload-form {
     padding: 20px;
   }
 
-  .admin-materials-title h1 {
-    font-size: 24px;
+  .admin-section-header {
+    padding: 18px 20px;
   }
 
-  .upload-card,
-  .materials-list-section {
-    padding: 18px;
+  .admin-materials-list {
+    padding: 15px 18px 20px;
   }
 
-  .admin-material-row {
+  .admin-material-card {
     align-items: flex-start;
+  }
+
+  .delete-material-btn span {
+    display: none;
+  }
+
+  .delete-material-btn {
+    width: 36px;
+    padding: 0;
+  }
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 520px) {
+  .admin-materials-page {
+    padding: 18px 13px;
+  }
+
+  .admin-materials-header-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .admin-materials-header h1 {
+    font-size: 22px;
+  }
+
+  .admin-materials-header p {
+    font-size: 12px;
+  }
+
+  .admin-section-header {
+    gap: 10px;
+
+    padding: 16px;
+  }
+
+  .admin-section-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .admin-section-header h2 {
+    font-size: 16px;
+  }
+
+  .admin-upload-form {
+    padding: 16px;
+  }
+
+  .pdf-drop-zone {
+    min-height: 150px;
+  }
+
+  .upload-form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .upload-form-footer > span {
+    text-align: center;
+  }
+
+  .upload-material-btn {
+    width: 100%;
+  }
+
+  .admin-materials-list {
+    padding: 12px;
+  }
+
+  .admin-material-card {
+    position: relative;
+
+    align-items: flex-start;
+
+    padding: 13px;
+  }
+
+  .admin-material-file-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .admin-material-details {
+    padding-right: 35px;
+  }
+
+  .admin-material-details p {
+    white-space: normal;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .delete-material-btn {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+  }
+
+  .materials-count {
+    min-width: 29px;
+    height: 29px;
   }
 }

@@ -1,7 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 
-import { Upload, Trash2, FileText } from "lucide-react";
+import {
+  Upload,
+  Trash2,
+  FileText,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  FileUp,
+} from "lucide-react";
 
 import api from "../../services/api";
 import supabase from "../../services/supabase";
@@ -30,52 +38,50 @@ interface UploadUrlResponse {
 }
 
 export default function AdminCourseMaterials() {
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
 
   const [file, setFile] = useState<File | null>(null);
-
   const [materials, setMaterials] = useState<CourseMaterial[]>([]);
 
+  const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const [progress, setProgress] = useState(0);
 
   const [error, setError] = useState("");
-
   const [success, setSuccess] = useState("");
 
-  /*
-   * ==========================================================
-   * LOAD MATERIALS
-   * ==========================================================
-   */
+  // ------------------------------------------
+  // LOAD MATERIALS
+  // ------------------------------------------
 
   async function loadMaterials() {
     try {
+      setLoading(true);
+
       const response = await api.get("/materials/admin");
 
       setMaterials(response.data.materials ?? []);
     } catch (error) {
       console.error("Failed to load materials:", error);
+
+      setError("Unable to load course materials.");
+    } finally {
+      setLoading(false);
     }
   }
-
-  /*
-   * ==========================================================
-   * INITIAL LOAD
-   * ==========================================================
-   */
 
   useEffect(() => {
     loadMaterials();
   }, []);
 
-  /*
-   * ==========================================================
-   * FILE SELECTION
-   * ==========================================================
-   */
+  // ------------------------------------------
+  // FILE SELECTION
+  // ------------------------------------------
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     setError("");
@@ -89,10 +95,6 @@ export default function AdminCourseMaterials() {
       return;
     }
 
-    /*
-     * Only PDF
-     */
-
     if (selectedFile.type !== "application/pdf") {
       setError("Only PDF files are allowed.");
 
@@ -101,10 +103,6 @@ export default function AdminCourseMaterials() {
 
       return;
     }
-
-    /*
-     * Maximum 25 MB
-     */
 
     const MAX_FILE_SIZE = 25 * 1024 * 1024;
 
@@ -120,11 +118,32 @@ export default function AdminCourseMaterials() {
     setFile(selectedFile);
   }
 
-  /*
-   * ==========================================================
-   * UPLOAD MATERIAL
-   * ==========================================================
-   */
+  // ------------------------------------------
+  // REMOVE SELECTED FILE
+  // ------------------------------------------
+
+  function removeSelectedFile() {
+    setFile(null);
+    setProgress(0);
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  }
+
+  // ------------------------------------------
+  // OPEN FILE PICKER
+  // ------------------------------------------
+
+  function openFilePicker() {
+    if (!uploading) {
+      fileInputRef.current?.click();
+    }
+  }
+
+  // ------------------------------------------
+  // UPLOAD MATERIAL
+  // ------------------------------------------
 
   async function handleUpload(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -133,29 +152,18 @@ export default function AdminCourseMaterials() {
     setSuccess("");
     setProgress(0);
 
-    /*
-     * Validate title
-     */
-
     if (!title.trim()) {
-      setError("Title is required.");
-
+      setError("Please enter a title.");
       return;
     }
 
-    /*
-     * Validate file
-     */
-
     if (!file) {
       setError("Please select a PDF file.");
-
       return;
     }
 
     if (file.type !== "application/pdf") {
       setError("Only PDF files are allowed.");
-
       return;
     }
 
@@ -163,20 +171,16 @@ export default function AdminCourseMaterials() {
 
     if (file.size > MAX_FILE_SIZE) {
       setError("PDF file must be 25 MB or smaller.");
-
       return;
     }
 
     try {
       setUploading(true);
 
-      /*
-       * ======================================================
-       * STEP 1
-       *
-       * Ask backend for signed upload URL/token.
-       * ======================================================
-       */
+      // ----------------------------------------
+      // STEP 1
+      // Create signed upload URL
+      // ----------------------------------------
 
       const response = await api.post<UploadUrlResponse>(
         "/materials/upload-url",
@@ -195,23 +199,17 @@ export default function AdminCourseMaterials() {
 
       console.log("Signed upload created:", path);
 
-      /*
-       * ======================================================
-       * STEP 2
-       *
-       * Upload directly to Supabase.
-       *
-       * The PDF does NOT pass through Express.
-       * ======================================================
-       */
-
       setProgress(10);
+
+      // ----------------------------------------
+      // STEP 2
+      // Upload directly to Supabase
+      // ----------------------------------------
 
       const { error: uploadError } = await supabase.storage
         .from("course-materials")
         .uploadToSignedUrl(path, token, file, {
           contentType: "application/pdf",
-
           cacheControl: "3600",
         });
 
@@ -227,57 +225,33 @@ export default function AdminCourseMaterials() {
 
       console.log("PDF uploaded to Supabase successfully.");
 
-      /*
-       * ======================================================
-       * STEP 3
-       *
-       * Tell backend that upload succeeded.
-       *
-       * Backend saves metadata in Prisma/Neon.
-       * ======================================================
-       */
+      // ----------------------------------------
+      // STEP 3
+      // Save metadata in Neon
+      // ----------------------------------------
 
       await api.post("/materials/complete", {
         title: title.trim(),
-
         description: description.trim() || undefined,
-
         fileName: file.name,
-
         storagePath: path,
       });
 
-      /*
-       * ======================================================
-       * STEP 4
-       *
-       * Upload completed.
-       * ======================================================
-       */
+      // ----------------------------------------
+      // SUCCESS
+      // ----------------------------------------
 
       setProgress(100);
 
       setSuccess("Course material uploaded successfully.");
 
-      /*
-       * Reset form
-       */
-
       setTitle("");
       setDescription("");
       setFile(null);
 
-      const fileInput = document.getElementById(
-        "course-material-file",
-      ) as HTMLInputElement | null;
-
-      if (fileInput) {
-        fileInput.value = "";
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
       }
-
-      /*
-       * Refresh materials
-       */
 
       await loadMaterials();
     } catch (error: any) {
@@ -293,15 +267,17 @@ export default function AdminCourseMaterials() {
     }
   }
 
-  /*
-   * ==========================================================
-   * DELETE MATERIAL
-   * ==========================================================
-   */
+  // ------------------------------------------
+  // DELETE MATERIAL
+  // ------------------------------------------
 
   async function handleDelete(id: string) {
+    const material = materials.find((item) => item.id === id);
+
     const confirmed = window.confirm(
-      "Are you sure you want to delete this course material?",
+      `Delete "${
+        material?.title ?? "this course material"
+      }"?\n\nThis action cannot be undone.`,
     );
 
     if (!confirmed) {
@@ -311,6 +287,7 @@ export default function AdminCourseMaterials() {
     try {
       setError("");
       setSuccess("");
+      setDeletingId(id);
 
       await api.delete(`/materials/${id}`);
 
@@ -323,14 +300,14 @@ export default function AdminCourseMaterials() {
       setError(
         error?.response?.data?.message ?? "Failed to delete course material.",
       );
+    } finally {
+      setDeletingId(null);
     }
   }
 
-  /*
-   * ==========================================================
-   * FORMAT FILE SIZE
-   * ==========================================================
-   */
+  // ------------------------------------------
+  // FORMAT FILE SIZE
+  // ------------------------------------------
 
   function formatFileSize(size: number) {
     if (size < 1024) {
@@ -344,81 +321,125 @@ export default function AdminCourseMaterials() {
     return `${(size / (1024 * 1024)).toFixed(1)} MB`;
   }
 
-  /*
-   * ==========================================================
-   * RENDER
-   * ==========================================================
-   */
+  // ------------------------------------------
+  // FORMAT DATE
+  // ------------------------------------------
+
+  function formatDate(date: string) {
+    return new Intl.DateTimeFormat("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }).format(new Date(date));
+  }
+
+  // ------------------------------------------
+  // RENDER
+  // ------------------------------------------
 
   return (
-    <div className="admin-course-materials">
-      {/* ====================================================
+    <div className="admin-materials-page">
+      {/* ======================================
           HEADER
-          ==================================================== */}
+          ====================================== */}
 
-      <div className="course-materials-header">
+      <header className="admin-materials-header">
+        <div className="admin-materials-header-icon">
+          <FileText size={25} />
+        </div>
+
         <div>
           <h1>Course Materials</h1>
 
-          <p>Upload and manage course PDF materials.</p>
+          <p>Upload and manage learning resources for your students.</p>
         </div>
-      </div>
+      </header>
 
-      {/* ====================================================
-          ERROR MESSAGE
-          ==================================================== */}
+      {/* ======================================
+          MESSAGES
+          ====================================== */}
 
-      {error && <div className="material-message material-error">{error}</div>}
+      {error && (
+        <div className="admin-material-message error">
+          <AlertCircle size={19} />
 
-      {/* ====================================================
-          SUCCESS MESSAGE
-          ==================================================== */}
+          <span>{error}</span>
 
-      {success && (
-        <div className="material-message material-success">{success}</div>
+          <button
+            type="button"
+            onClick={() => setError("")}
+            aria-label="Close error"
+          >
+            ×
+          </button>
+        </div>
       )}
 
-      {/* ====================================================
-          UPLOAD CARD
-          ==================================================== */}
+      {success && (
+        <div className="admin-material-message success">
+          <CheckCircle2 size={19} />
 
-      <div className="course-material-upload-card">
-        <div className="upload-card-header">
-          <Upload size={22} />
+          <span>{success}</span>
+
+          <button
+            type="button"
+            onClick={() => setSuccess("")}
+            aria-label="Close success message"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
+      {/* ======================================
+          UPLOAD CARD
+          ====================================== */}
+
+      <section className="admin-upload-card">
+        <div className="admin-section-header">
+          <div className="admin-section-icon">
+            <Upload size={20} />
+          </div>
 
           <div>
-            <h2>Upload Course Material</h2>
+            <h2>Upload New Material</h2>
 
-            <p>PDF files up to 25 MB</p>
+            <p>Add a PDF for students to access from their portal.</p>
           </div>
         </div>
 
-        <form onSubmit={handleUpload}>
+        <form className="admin-upload-form" onSubmit={handleUpload}>
           {/* TITLE */}
 
-          <div className="form-group">
-            <label htmlFor="material-title">Title</label>
+          <div className="admin-form-group">
+            <label htmlFor="material-title">
+              Material Title
+              <span>*</span>
+            </label>
 
             <input
               id="material-title"
               type="text"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
-              placeholder="Enter material title"
+              placeholder="e.g. Introduction to Medical Coding"
               disabled={uploading}
             />
           </div>
 
           {/* DESCRIPTION */}
 
-          <div className="form-group">
-            <label htmlFor="material-description">Description</label>
+          <div className="admin-form-group">
+            <label htmlFor="material-description">
+              Description
+              <small>Optional</small>
+            </label>
 
             <textarea
               id="material-description"
               value={description}
               onChange={(event) => setDescription(event.target.value)}
-              placeholder="Enter a description"
+              placeholder="Briefly describe this course material..."
               rows={4}
               disabled={uploading}
             />
@@ -426,43 +447,80 @@ export default function AdminCourseMaterials() {
 
           {/* FILE */}
 
-          <div className="form-group">
-            <label htmlFor="course-material-file">PDF File</label>
+          <div className="admin-form-group">
+            <label>
+              PDF File
+              <span>*</span>
+            </label>
 
             <input
+              ref={fileInputRef}
               id="course-material-file"
+              className="hidden-file-input"
               type="file"
               accept="application/pdf,.pdf"
               onChange={handleFileChange}
               disabled={uploading}
             />
-          </div>
 
-          {/* SELECTED FILE */}
+            {!file ? (
+              <button
+                type="button"
+                className="pdf-drop-zone"
+                onClick={openFilePicker}
+                disabled={uploading}
+              >
+                <div className="pdf-upload-icon">
+                  <FileUp size={28} />
+                </div>
 
-          {file && (
-            <div className="selected-file">
-              <FileText size={20} />
+                <strong>Choose a PDF file</strong>
 
-              <div>
-                <strong>{file.name}</strong>
+                <span>Click to browse your computer</span>
 
-                <span>{formatFileSize(file.size)}</span>
+                <small>PDF only • Maximum 25 MB</small>
+              </button>
+            ) : (
+              <div className="selected-pdf">
+                <div className="selected-pdf-icon">
+                  <FileText size={25} />
+                </div>
+
+                <div className="selected-pdf-info">
+                  <strong>{file.name}</strong>
+
+                  <span>
+                    {formatFileSize(file.size)}
+                    {" • "}
+                    PDF
+                  </span>
+                </div>
+
+                {!uploading && (
+                  <button
+                    type="button"
+                    className="remove-file-btn"
+                    onClick={removeSelectedFile}
+                    aria-label="Remove selected PDF"
+                  >
+                    ×
+                  </button>
+                )}
               </div>
-            </div>
-          )}
+            )}
+          </div>
 
           {/* PROGRESS */}
 
           {uploading && (
-            <div className="upload-progress-container">
-              <div className="upload-progress-header">
-                <span>Uploading PDF...</span>
+            <div className="upload-progress">
+              <div className="upload-progress-top">
+                <span>Uploading material...</span>
 
-                <span>{progress}%</span>
+                <strong>{progress}%</strong>
               </div>
 
-              <div className="upload-progress-bar">
+              <div className="upload-progress-track">
                 <div
                   className="upload-progress-fill"
                   style={{
@@ -470,81 +528,127 @@ export default function AdminCourseMaterials() {
                   }}
                 />
               </div>
+
+              <small>
+                Please don't close this page while the upload is in progress.
+              </small>
             </div>
           )}
 
-          {/* UPLOAD BUTTON */}
+          {/* BUTTON */}
 
-          <button
-            type="submit"
-            disabled={uploading}
-            className="upload-material-btn"
-          >
-            <Upload size={18} />
+          <div className="upload-form-footer">
+            <span>{file ? "Ready to upload" : "Select a PDF to continue"}</span>
 
-            {uploading ? `Uploading ${progress}%` : "Upload PDF"}
-          </button>
+            <button
+              type="submit"
+              className="upload-material-btn"
+              disabled={uploading || !file}
+            >
+              {uploading ? (
+                <>
+                  <Loader2 size={18} className="button-spinner" />
+                  Uploading...
+                </>
+              ) : (
+                <>
+                  <Upload size={18} />
+                  Upload Material
+                </>
+              )}
+            </button>
+          </div>
         </form>
-      </div>
+      </section>
 
-      {/* ====================================================
-          MATERIAL LIST
-          ==================================================== */}
+      {/* ======================================
+          MATERIALS
+          ====================================== */}
 
-      <div className="course-material-list">
-        <div className="material-list-header">
+      <section className="admin-materials-section">
+        <div className="admin-section-header materials-header">
+          <div className="admin-section-icon">
+            <FileText size={20} />
+          </div>
+
           <div>
             <h2>Uploaded Materials</h2>
 
             <p>
-              {materials.length} material
-              {materials.length !== 1 ? "s" : ""}
+              {materials.length === 0
+                ? "No materials uploaded yet."
+                : `${materials.length} ${
+                    materials.length === 1 ? "material" : "materials"
+                  } available`}
             </p>
           </div>
+
+          <div className="materials-count">{materials.length}</div>
         </div>
 
-        {/* EMPTY STATE */}
+        {loading ? (
+          <div className="materials-loading">
+            <Loader2 size={30} className="button-spinner" />
 
-        {materials.length === 0 ? (
-          <div className="empty-materials">
-            <FileText size={40} />
+            <p>Loading course materials...</p>
+          </div>
+        ) : materials.length === 0 ? (
+          <div className="materials-empty">
+            <div className="empty-icon">
+              <FileText size={32} />
+            </div>
 
-            <h3>No materials yet</h3>
+            <h3>No course materials yet</h3>
 
-            <p>Upload your first course PDF above.</p>
+            <p>Upload your first PDF using the form above.</p>
           </div>
         ) : (
-          <div className="material-list">
+          <div className="admin-materials-list">
             {materials.map((material) => (
-              <div className="material-item" key={material.id}>
-                <div className="material-item-icon">
-                  <FileText size={24} />
+              <article className="admin-material-card" key={material.id}>
+                <div className="admin-material-file-icon">
+                  <FileText size={25} />
                 </div>
 
-                <div className="material-item-info">
+                <div className="admin-material-details">
                   <h3>{material.title}</h3>
 
                   {material.description && <p>{material.description}</p>}
 
-                  <span>{material.fileName}</span>
+                  <div className="admin-material-meta">
+                    <span>
+                      <FileText size={14} />
+                      PDF
+                    </span>
+
+                    <span>{material.fileName}</span>
+
+                    <span>{formatDate(material.createdAt)}</span>
+                  </div>
                 </div>
 
-                <div className="material-item-actions">
-                  <button
-                    type="button"
-                    onClick={() => handleDelete(material.id)}
-                    className="delete-material-btn"
-                    title="Delete material"
-                  >
+                <button
+                  type="button"
+                  className="delete-material-btn"
+                  onClick={() => handleDelete(material.id)}
+                  disabled={deletingId === material.id}
+                  title="Delete material"
+                >
+                  {deletingId === material.id ? (
+                    <Loader2 size={18} className="button-spinner" />
+                  ) : (
                     <Trash2 size={18} />
-                    Delete
-                  </button>
-                </div>
-              </div>
+                  )}
+
+                  <span>
+                    {deletingId === material.id ? "Deleting..." : "Delete"}
+                  </span>
+                </button>
+              </article>
             ))}
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }
