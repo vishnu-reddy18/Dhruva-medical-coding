@@ -1,10 +1,9 @@
 import axios from "axios";
 
+const apiBaseUrl = (import.meta.env.VITE_API_URL as string).replace(/\/$/, "");
+
 const api = axios.create({
-  baseURL: `${import.meta.env.VITE_API_URL}/api/v1`,
-  headers: {
-    "Content-Type": "application/json",
-  },
+  baseURL: `${apiBaseUrl}/api/v1`,
 });
 
 // ------------------------------------------
@@ -21,7 +20,6 @@ api.interceptors.request.use(
 
     return config;
   },
-
   (error) => {
     return Promise.reject(error);
   },
@@ -43,15 +41,10 @@ api.interceptors.response.use(
 
     /*
      * Login failures are handled by LoginPage.
-     *
-     * Do NOT redirect when:
-     *
-     * /auth/login
-     * /admin/login
      */
 
     const isLoginRequest =
-      requestUrl === "/auth/login" || requestUrl === "/admin/login";
+      requestUrl === "/auth/login" || requestUrl === "/auth/admin/login";
 
     if (status === 401 && !isLoginRequest) {
       localStorage.removeItem("token");

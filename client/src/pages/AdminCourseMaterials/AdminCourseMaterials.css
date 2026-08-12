@@ -1,0 +1,280 @@
+.admin-materials-page {
+  width: 100%;
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+.admin-materials-header {
+  margin-bottom: 28px;
+}
+
+.admin-materials-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-materials-title h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.admin-materials-header p {
+  margin: 10px 0 0;
+  color: #64748b;
+}
+
+.admin-materials-message {
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.admin-materials-message.error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.admin-materials-message.success {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.upload-card,
+.materials-list-section {
+  padding: 24px;
+  margin-bottom: 24px;
+
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #0f172a;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 11px 13px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #2563eb;
+}
+
+.selected-file {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 11px 18px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.upload-button:hover {
+  background: #1d4ed8;
+}
+
+.upload-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.admin-materials-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-material-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  padding: 16px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.admin-material-icon {
+  flex-shrink: 0;
+
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.admin-material-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-material-info h3 {
+  margin: 0 0 5px;
+
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.admin-material-info p {
+  margin: 0 0 5px;
+
+  color: #64748b;
+  font-size: 13px;
+}
+
+.admin-material-info span {
+  color: #94a3b8;
+  font-size: 12px;
+
+  word-break: break-word;
+}
+
+.delete-material-button {
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #fef2f2;
+  color: #dc2626;
+
+  cursor: pointer;
+}
+
+.delete-material-button:hover {
+  background: #fee2e2;
+}
+
+.delete-material-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.materials-admin-loading,
+.materials-admin-empty {
+  min-height: 180px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  color: #64748b;
+}
+
+.materials-admin-empty h3 {
+  margin: 12px 0 5px;
+  color: #334155;
+}
+
+.materials-admin-empty p {
+  margin: 0;
+}
+
+.button-spinner {
+  animation: admin-material-spin 1s linear infinite;
+}
+
+@keyframes admin-material-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-materials-page {
+    padding: 20px;
+  }
+
+  .admin-materials-title h1 {
+    font-size: 24px;
+  }
+
+  .upload-card,
+  .materials-list-section {
+    padding: 18px;
+  }
+
+  .admin-material-row {
+    align-items: flex-start;
+  }
+}

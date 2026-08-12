@@ -13,31 +13,33 @@ model Admin {
   passwordHash String
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  courseMaterials CourseMaterial[]
 }
 
 model User {
-  id                 String   @id @default(cuid())
-  username           String   @unique
-  displayName        String
-  passwordHash       String
+  id           String @id @default(cuid())
+  username     String @unique
+  displayName  String
+  passwordHash String
 
-  isActive           Boolean  @default(true)
-  mustChangePassword Boolean  @default(true)
+  isActive           Boolean @default(true)
+  mustChangePassword Boolean @default(true)
 
-  loginCount         Int      @default(0)
-  lastLogin          DateTime?
+  loginCount Int       @default(0)
+  lastLogin  DateTime?
 
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   loginHistory LoginHistory[]
 }
 
 model LoginHistory {
-  id        String   @id @default(cuid())
+  id String @id @default(cuid())
 
-  userId    String
-  user      User     @relation(fields: [userId], references: [id])
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
 
   loginTime DateTime @default(now())
 
@@ -45,5 +47,17 @@ model LoginHistory {
   browser   String?
   device    String?
 
-  success   Boolean
+  success Boolean
+}
+
+model CourseMaterial {
+  id                String   @id @default(cuid())
+  title             String
+  description       String?
+  fileName          String
+  storagePath       String
+  uploadedByAdminId String
+  uploadedByAdmin   Admin    @relation(fields: [uploadedByAdminId], references: [id])
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 }

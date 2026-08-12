@@ -3,8 +3,8 @@ import {
   LogOut,
   ShieldCheck,
   User,
-  Clock,
   ExternalLink,
+  BookOpen,
 } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
@@ -36,8 +36,9 @@ export default function UserDashboardPage() {
   function handleLogout() {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    localStorage.removeItem("admin");
 
-    navigate("/", {
+    navigate("/login", {
       replace: true,
     });
   }
@@ -46,37 +47,68 @@ export default function UserDashboardPage() {
     navigate("/change-password");
   }
 
+  function handleCourseMaterials() {
+    navigate("/course-materials");
+  }
+
   return (
     <div className="user-dashboard">
-      {/* SIDEBAR */}
+      {/* ==========================================
+          SIDEBAR
+      ========================================== */}
 
       <aside className="user-sidebar">
+        {/* BRAND */}
+
         <div className="user-brand">
           <h1>Dhruva</h1>
           <span>Medical Coding</span>
         </div>
 
+        {/* NAVIGATION */}
+
         <nav className="user-nav">
-          <button className="active">
+          {/* DASHBOARD */}
+
+          <button
+            type="button"
+            className="active"
+            onClick={() => navigate("/user-dashboard")}
+          >
             <LayoutDashboard size={19} />
-            Dashboard
+            <span>Dashboard</span>
           </button>
 
-          <button onClick={handleChangePassword}>
+          {/* COURSE MATERIALS */}
+
+          <button type="button" onClick={handleCourseMaterials}>
+            <BookOpen size={19} />
+            <span>Course Materials</span>
+          </button>
+
+          {/* SECURITY */}
+
+          <button type="button" onClick={handleChangePassword}>
             <ShieldCheck size={19} />
-            Security
+            <span>Security</span>
           </button>
         </nav>
 
-        <button className="user-logout" onClick={handleLogout}>
+        {/* LOGOUT */}
+
+        <button type="button" className="user-logout" onClick={handleLogout}>
           <LogOut size={19} />
-          Logout
+          <span>Logout</span>
         </button>
       </aside>
 
-      {/* MAIN */}
+      {/* ==========================================
+          MAIN
+      ========================================== */}
 
       <main className="user-main">
+        {/* HEADER */}
+
         <header className="user-header">
           <div>
             <h2>Dashboard</h2>
@@ -121,7 +153,6 @@ export default function UserDashboardPage() {
 
             <div>
               <span>Account</span>
-
               <strong>Active</strong>
             </div>
           </div>
@@ -133,25 +164,51 @@ export default function UserDashboardPage() {
 
             <div>
               <span>Security</span>
-
               <strong>Protected</strong>
             </div>
           </div>
 
           <div className="user-card">
             <div className="user-card-icon">
-              <Clock size={21} />
+              <BookOpen size={21} />
             </div>
 
             <div>
-              <span>Session</span>
-
-              <strong>Active</strong>
+              <span>Learning</span>
+              <strong>Materials Available</strong>
             </div>
           </div>
         </section>
 
-        {/* SECURITY NOTICE */}
+        {/* COURSE MATERIALS QUICK ACCESS */}
+
+        <section className="user-coding-section">
+          <div className="coding-section-content">
+            <div className="coding-icon">
+              <BookOpen size={24} />
+            </div>
+
+            <div>
+              <h3>Course Materials</h3>
+
+              <p>
+                Access PDFs and other learning materials uploaded by your
+                administrators.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="coding-button"
+            onClick={handleCourseMaterials}
+          >
+            View Course Materials
+            <BookOpen size={17} />
+          </button>
+        </section>
+
+        {/* MEDICAL CODING PORTAL */}
 
         <section className="user-coding-section">
           <div className="coding-section-content">
@@ -170,6 +227,7 @@ export default function UserDashboardPage() {
 
           <a
             href="https://coding.smha.org/launchCRS.html"
+            target="_blank"
             rel="noopener noreferrer"
             className="coding-button"
           >

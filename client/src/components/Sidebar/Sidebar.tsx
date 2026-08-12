@@ -2,7 +2,9 @@ import {
   LayoutDashboard,
   Users,
   History,
+  BookOpen,
   Settings,
+  KeyRound,
   LogOut,
   Menu,
   X,
@@ -18,7 +20,7 @@ import "./Sidebar.css";
 export default function Sidebar() {
   const navigate = useNavigate();
 
-  const { logout } = useAuth();
+  const { admin, user, logout } = useAuth();
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -43,6 +45,13 @@ export default function Sidebar() {
       replace: true,
     });
   }
+
+  // ------------------------------------------
+  // LOGGED-IN ROLE
+  // ------------------------------------------
+
+  const isAdmin = Boolean(admin);
+  const isUser = Boolean(user);
 
   return (
     <>
@@ -105,29 +114,69 @@ export default function Sidebar() {
         ==================================== */}
 
         <nav className="sidebar-nav">
-          <Link to="/dashboard" onClick={closeSidebar}>
-            <LayoutDashboard size={20} />
+          {/* ==================================
+              ADMIN NAVIGATION
+          ================================== */}
 
-            <span>Dashboard</span>
-          </Link>
+          {isAdmin && (
+            <>
+              <Link to="/dashboard" onClick={closeSidebar}>
+                <LayoutDashboard size={20} />
 
-          <Link to="/users" onClick={closeSidebar}>
-            <Users size={20} />
+                <span>Dashboard</span>
+              </Link>
 
-            <span>Users</span>
-          </Link>
+              <Link to="/users" onClick={closeSidebar}>
+                <Users size={20} />
 
-          <Link to="/login-history" onClick={closeSidebar}>
-            <History size={20} />
+                <span>Users</span>
+              </Link>
 
-            <span>Login History</span>
-          </Link>
+              <Link to="/login-history" onClick={closeSidebar}>
+                <History size={20} />
 
-          <Link to="/settings" onClick={closeSidebar}>
-            <Settings size={20} />
+                <span>Login History</span>
+              </Link>
 
-            <span>Settings</span>
-          </Link>
+              <Link to="/admin/course-materials" onClick={closeSidebar}>
+                <BookOpen size={20} />
+
+                <span>Course Materials</span>
+              </Link>
+
+              <Link to="/settings" onClick={closeSidebar}>
+                <Settings size={20} />
+
+                <span>Settings</span>
+              </Link>
+            </>
+          )}
+
+          {/* ==================================
+              USER NAVIGATION
+          ================================== */}
+
+          {isUser && (
+            <>
+              <Link to="/user-dashboard" onClick={closeSidebar}>
+                <LayoutDashboard size={20} />
+
+                <span>Dashboard</span>
+              </Link>
+
+              <Link to="/course-materials" onClick={closeSidebar}>
+                <BookOpen size={20} />
+
+                <span>Course Materials</span>
+              </Link>
+
+              <Link to="/change-password" onClick={closeSidebar}>
+                <KeyRound size={20} />
+
+                <span>Change Password</span>
+              </Link>
+            </>
+          )}
         </nav>
 
         {/* ====================================
