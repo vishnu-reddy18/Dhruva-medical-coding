@@ -225,7 +225,11 @@ export default function UserDashboardPage() {
             </div>
           </div>
 
-          <a href=" " rel="noopener noreferrer" className="coding-button">
+          <a
+            href="https://coding.smha.org/launchCRS.html"
+            rel="noopener noreferrer"
+            className="coding-button"
+          >
             Open Coding Website
             <ExternalLink size={17} />
           </a>
