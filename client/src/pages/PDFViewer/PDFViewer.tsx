@@ -85,7 +85,6 @@ export default function PDFViewer() {
        * Ctrl + S
        * Cmd + S
        */
-
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
         event.preventDefault();
       }
@@ -94,7 +93,6 @@ export default function PDFViewer() {
        * Ctrl + P
        * Cmd + P
        */
-
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "p") {
         event.preventDefault();
       }
@@ -102,7 +100,6 @@ export default function PDFViewer() {
       /*
        * Ctrl + Shift + S
        */
-
       if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "s") {
         event.preventDefault();
       }
@@ -125,6 +122,46 @@ export default function PDFViewer() {
 
   /*
    * ============================================================
+   * BACK TO COURSE MATERIALS
+   * ============================================================
+   *
+   * IMPORTANT:
+   *
+   * We use navigate(-1) here instead of:
+   *
+   * navigate("/course-materials")
+   *
+   * This preserves the existing browser history.
+   *
+   * Desired flow:
+   *
+   * Dashboard
+   *     ↓
+   * Course Materials
+   *     ↓
+   * PDF Viewer
+   *
+   * PDF Back:
+   *
+   * PDF Viewer
+   *     ↓
+   * Course Materials
+   *
+   * Course Materials Back:
+   *
+   * Course Materials
+   *     ↓
+   * Dashboard
+   *
+   * ============================================================
+   */
+
+  function goBackToCourseMaterials() {
+    navigate(-1);
+  }
+
+  /*
+   * ============================================================
    * PDF LOADED
    * ============================================================
    */
@@ -133,25 +170,6 @@ export default function PDFViewer() {
     console.log("PDF loaded. Total pages:", numPages);
 
     setNumPages(numPages);
-  }
-
-  /*
-   * ============================================================
-   * BACK TO DASHBOARD
-   * ============================================================
-   *
-   * The PDF viewer should always return directly
-   * to the User Dashboard.
-   *
-   * We intentionally do NOT use navigate(-1) here.
-   *
-   * ============================================================
-   */
-
-  function goBackToDashboard() {
-    navigate("/user-dashboard", {
-      replace: true,
-    });
   }
 
   /*
@@ -186,9 +204,9 @@ export default function PDFViewer() {
 
           <p>{error || "The PDF could not be loaded."}</p>
 
-          <button type="button" onClick={goBackToDashboard}>
+          <button type="button" onClick={goBackToCourseMaterials}>
             <ArrowLeft size={18} />
-            Back to Dashboard
+            Back to Course Materials
           </button>
         </div>
       </div>
@@ -214,11 +232,11 @@ export default function PDFViewer() {
         <button
           type="button"
           className="pdf-back-button"
-          onClick={goBackToDashboard}
+          onClick={goBackToCourseMaterials}
         >
           <ArrowLeft size={19} />
 
-          <span>Dashboard</span>
+          <span>Course Materials</span>
         </button>
 
         <div className="pdf-viewer-title">Course Material</div>
