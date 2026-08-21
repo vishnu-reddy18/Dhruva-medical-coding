@@ -85,6 +85,7 @@ export default function PDFViewer() {
        * Ctrl + S
        * Cmd + S
        */
+
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
         event.preventDefault();
       }
@@ -93,6 +94,7 @@ export default function PDFViewer() {
        * Ctrl + P
        * Cmd + P
        */
+
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "p") {
         event.preventDefault();
       }
@@ -100,6 +102,7 @@ export default function PDFViewer() {
       /*
        * Ctrl + Shift + S
        */
+
       if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "s") {
         event.preventDefault();
       }
@@ -134,6 +137,25 @@ export default function PDFViewer() {
 
   /*
    * ============================================================
+   * BACK TO DASHBOARD
+   * ============================================================
+   *
+   * The PDF viewer should always return directly
+   * to the User Dashboard.
+   *
+   * We intentionally do NOT use navigate(-1) here.
+   *
+   * ============================================================
+   */
+
+  function goBackToDashboard() {
+    navigate("/user-dashboard", {
+      replace: true,
+    });
+  }
+
+  /*
+   * ============================================================
    * LOADING
    * ============================================================
    */
@@ -164,9 +186,9 @@ export default function PDFViewer() {
 
           <p>{error || "The PDF could not be loaded."}</p>
 
-          <button type="button" onClick={() => navigate("/course-materials")}>
+          <button type="button" onClick={goBackToDashboard}>
             <ArrowLeft size={18} />
-            Back to Course Materials
+            Back to Dashboard
           </button>
         </div>
       </div>
@@ -192,11 +214,11 @@ export default function PDFViewer() {
         <button
           type="button"
           className="pdf-back-button"
-          onClick={() => navigate("/course-materials")}
+          onClick={goBackToDashboard}
         >
           <ArrowLeft size={19} />
 
-          <span>Course Materials</span>
+          <span>Dashboard</span>
         </button>
 
         <div className="pdf-viewer-title">Course Material</div>
