@@ -51,13 +51,33 @@ model LoginHistory {
 }
 
 model CourseMaterial {
-  id                String   @id @default(cuid())
+  id                String  @id @default(cuid())
   title             String
   description       String?
   fileName          String
   storagePath       String
   uploadedByAdminId String
-  uploadedByAdmin   Admin    @relation(fields: [uploadedByAdminId], references: [id])
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+
+  uploadedByAdmin Admin @relation(fields: [uploadedByAdminId], references: [id])
+
+  displayOrder Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([displayOrder])
+}
+
+model ResourceLink {
+  id String @id @default(cuid())
+
+  title String
+  url   String
+
+  displayOrder Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([displayOrder])
 }

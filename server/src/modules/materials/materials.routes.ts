@@ -12,6 +12,9 @@ import {
   getMaterial,
   deleteMaterial,
   viewMaterial,
+  viewMaterialAdmin,
+  moveMaterialUpController,
+  moveMaterialDownController,
 } from "./materials.controller";
 
 const router = Router();
@@ -47,12 +50,8 @@ router.get("/", authenticateUser, listMaterials);
 
 /*
  * ============================================================
- * ADMIN
+ * ADMIN MATERIAL LIST
  * ============================================================
- */
-
-/*
- * Admin material list.
  *
  * IMPORTANT:
  * This route must come BEFORE /:id.
@@ -61,12 +60,32 @@ router.get("/admin", authenticateAdmin, listMaterials);
 
 /*
  * ============================================================
- * PDF VIEWING
+ * ADMIN MATERIAL ORDER
  * ============================================================
  */
 
 /*
- * User opens the actual PDF.
+ * Move material one position upward.
+ */
+router.patch("/:id/order/up", authenticateAdmin, moveMaterialUpController);
+
+/*
+ * Move material one position downward.
+ */
+router.patch("/:id/order/down", authenticateAdmin, moveMaterialDownController);
+
+/*
+ * ============================================================
+ * ADMIN PDF VIEW
+ * ============================================================
+ */
+
+router.get("/:id/admin-view", authenticateAdmin, viewMaterialAdmin);
+
+/*
+ * ============================================================
+ * USER PDF VIEW
+ * ============================================================
  *
  * The PDF is retrieved by the backend from
  * private Supabase Storage.
@@ -74,10 +93,13 @@ router.get("/admin", authenticateAdmin, listMaterials);
 router.get("/:id/view", authenticateUser, viewMaterial);
 
 /*
- * Get material metadata.
+ * ============================================================
+ * GET SINGLE MATERIAL
+ * ============================================================
  *
  * IMPORTANT:
- * This is also protected.
+ * This route must remain AFTER the more specific
+ * routes above.
  */
 router.get("/:id", authenticateUser, getMaterial);
 

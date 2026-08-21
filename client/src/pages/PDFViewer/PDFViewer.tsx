@@ -201,7 +201,7 @@ export default function PDFViewer() {
 
         <div className="pdf-viewer-title">Course Material</div>
 
-        <div className="pdf-viewer-status">Read Only</div>
+        <div className="pdf-viewer-status">Material</div>
       </header>
 
       {/* ======================================================

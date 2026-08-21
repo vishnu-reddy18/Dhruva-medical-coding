@@ -191,3 +191,100 @@ export function authenticateUser(
     });
   }
 }
+/*
+ * ============================================================
+ * USER OR ADMIN AUTHENTICATION
+ * ============================================================
+ *
+ * Used for resources that can be viewed by:
+ *
+ * - Normal users
+ * - Administrators
+ *
+ * It accepts either a user JWT or an admin JWT.
+ *
+ * IMPORTANT:
+ * This middleware does NOT grant admin privileges.
+ *
+ * It only establishes that the requester is authenticated.
+ *
+ * ============================================================
+ */
+
+export function authenticateUserOrAdmin(
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const token = getBearerToken(req);
+
+    /*
+     * No valid Bearer token.
+     */
+
+    if (!token) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid or missing Bearer token",
+      });
+    }
+
+    /*
+     * Verify JWT.
+     */
+
+    const decoded = jwt.verify(token, JWT_SECRET) as {
+      adminId?: string;
+      userId?: string;
+      username?: string;
+    };
+
+    /*
+     * --------------------------------------------------------
+     * ADMIN TOKEN
+     * --------------------------------------------------------
+     */
+
+    if (decoded.adminId) {
+      req.admin = {
+        adminId: decoded.adminId,
+        username: decoded.username ?? "",
+      };
+
+      return next();
+    }
+
+    /*
+     * --------------------------------------------------------
+     * USER TOKEN
+     * --------------------------------------------------------
+     */
+
+    if (decoded.userId) {
+      req.user = {
+        userId: decoded.userId,
+        username: decoded.username ?? "",
+      };
+
+      return next();
+    }
+
+    /*
+     * Token is valid JWT but belongs
+     * to neither an admin nor a user.
+     */
+
+    return res.status(403).json({
+      success: false,
+      message: "Authenticated user or admin access required",
+    });
+  } catch (error) {
+    console.error("User/Admin authentication error:", error);
+
+    return res.status(401).json({
+      success: false,
+      message: "Unauthorized",
+    });
+  }
+}

@@ -7,6 +7,7 @@ import authRoutes from "./modules/auth/auth.routes";
 import dashboardRoutes from "./modules/dashboard/dashboard.routes";
 
 import materialsRoutes from "./modules/materials/materials.routes";
+import resourceLinksRoutes from "./modules/resource-links/resource-links.routes";
 
 const app = express();
 
@@ -93,5 +94,18 @@ app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/dashboard", dashboardRoutes);
 
 app.use("/api/v1/materials", materialsRoutes);
+
+/*
+ * ============================================================
+ * RESOURCE LINKS
+ * ============================================================
+ *
+ * Standalone links/resources.
+ *
+ * These are NOT associated with CourseMaterial.
+ * ============================================================
+ */
+
+app.use("/api/v1/resource-links", resourceLinksRoutes);
 
 export default app;

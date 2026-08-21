@@ -9,8 +9,9 @@ import {
   getCourseMaterialById,
   deleteCourseMaterial,
   getCourseMaterialFile,
+  moveMaterialUp,
+  moveMaterialDown,
 } from "./materials.service";
-
 /*
  * ============================================================
  * CREATE UPLOAD URL
@@ -428,6 +429,221 @@ export async function viewMaterial(req: AuthRequest, res: Response) {
     return res.send(buffer);
   } catch (error) {
     console.error("View material error:", error);
+
+    const message =
+      error instanceof Error ? error.message : "Failed to retrieve PDF";
+
+    if (message === "Course material not found") {
+      return res.status(404).json({
+        success: false,
+        message,
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message,
+    });
+  }
+}
+/*
+ * ============================================================
+ * MOVE MATERIAL UP
+ * ============================================================
+ *
+ * ADMIN ONLY
+ * ============================================================
+ */
+
+export async function moveMaterialUpController(
+  req: AuthRequest,
+  res: Response,
+) {
+  try {
+    const id = String(req.params.id);
+
+    const material = await moveMaterialUp(id);
+
+    return res.status(200).json({
+      success: true,
+      message: "Material moved up successfully",
+      material,
+    });
+  } catch (error) {
+    console.error("Move material up error:", error);
+
+    const message =
+      error instanceof Error ? error.message : "Failed to move material up";
+
+    if (message === "Course material not found") {
+      return res.status(404).json({
+        success: false,
+        message,
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message,
+    });
+  }
+}
+
+/*
+ * ============================================================
+ * MOVE MATERIAL DOWN
+ * ============================================================
+ *
+ * ADMIN ONLY
+ * ============================================================
+ */
+
+export async function moveMaterialDownController(
+  req: AuthRequest,
+  res: Response,
+) {
+  try {
+    const id = String(req.params.id);
+
+    const material = await moveMaterialDown(id);
+
+    return res.status(200).json({
+      success: true,
+      message: "Material moved down successfully",
+      material,
+    });
+  } catch (error) {
+    console.error("Move material down error:", error);
+
+    const message =
+      error instanceof Error ? error.message : "Failed to move material down";
+
+    if (message === "Course material not found") {
+      return res.status(404).json({
+        success: false,
+        message,
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message,
+    });
+  }
+}
+/*
+ * ============================================================
+ * ADD MATERIAL LINK
+ * ============================================================
+ *
+ * ADMIN ONLY
+ * ============================================================
+ */
+
+/*
+ * ============================================================
+ * UPDATE MATERIAL LINK
+ * ============================================================
+ *
+ * ADMIN ONLY
+ * ============================================================
+ */
+
+/*
+ * ============================================================
+ * DELETE MATERIAL LINK
+ * ============================================================
+ *
+ * ADMIN ONLY
+ * ============================================================
+ */
+
+/*
+ * ============================================================
+ * VIEW COURSE MATERIAL PDF - ADMIN
+ * ============================================================
+ *
+ * ADMIN ONLY
+ *
+ * Used by the admin material management page.
+ *
+ * The PDF remains inside the private Supabase bucket.
+ * ============================================================
+ */
+
+export async function viewMaterialAdmin(req: AuthRequest, res: Response) {
+  try {
+    /*
+     * --------------------------------------------------------
+     * ADMIN AUTHENTICATION CHECK
+     * --------------------------------------------------------
+     */
+
+    const adminId = req.admin?.adminId;
+
+    if (!adminId) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized",
+      });
+    }
+
+    /*
+     * --------------------------------------------------------
+     * MATERIAL ID
+     * --------------------------------------------------------
+     */
+
+    const id = String(req.params.id);
+
+    /*
+     * --------------------------------------------------------
+     * GET PDF
+     * --------------------------------------------------------
+     */
+
+    const { file, fileName } = await getCourseMaterialFile(id);
+
+    /*
+     * --------------------------------------------------------
+     * CONVERT BLOB → BUFFER
+     * --------------------------------------------------------
+     */
+
+    const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+
+    /*
+     * --------------------------------------------------------
+     * RESPONSE HEADERS
+     * --------------------------------------------------------
+     */
+
+    res.setHeader("Content-Type", "application/pdf");
+
+    const safeFileName = fileName
+      .replace(/["\r\n]/g, "")
+      .replace(/[\\/]/g, "_");
+
+    res.setHeader("Content-Disposition", `inline; filename="${safeFileName}"`);
+
+    res.setHeader(
+      "Cache-Control",
+      "private, no-store, no-cache, must-revalidate",
+    );
+
+    res.setHeader("Pragma", "no-cache");
+    res.setHeader("Expires", "0");
+
+    res.setHeader("X-Content-Type-Options", "nosniff");
+
+    res.setHeader("Content-Security-Policy", "frame-ancestors 'self'");
+
+    res.setHeader("Content-Length", buffer.length);
+
+    return res.send(buffer);
+  } catch (error) {
+    console.error("Admin view material error:", error);
 
     const message =
       error instanceof Error ? error.message : "Failed to retrieve PDF";

@@ -1,116 +1,133 @@
-/* =========================================================
-   COURSE MATERIALS - USER PAGE
-   ========================================================= */
+/* ============================================================
+   COURSE MATERIALS PAGE
+   CONSISTENT WITH USER DASHBOARD UI
+   ============================================================ */
 
 .course-materials-page {
-  min-height: 100vh;
   width: 100%;
-
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
   box-sizing: border-box;
-
-  padding: 36px 42px 50px;
-
-  background: #0b1120;
-
-  color: #e5e7eb;
-
-  font-family:
-    Inter,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+  color: #f1f5f9;
 }
 
-/* =========================================================
-   HEADER
-   ========================================================= */
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
 
 .course-materials-header {
-  max-width: 1200px;
-
-  margin: 0 auto 32px;
+  margin-bottom: 30px;
 }
+
+.course-materials-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 20px;
+  padding: 8px 13px;
+
+  border: 1px solid #263653;
+  border-radius: 8px;
+
+  background: #111a2c;
+  color: #94a9c9;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.course-materials-back-button:hover {
+  background: #16233a;
+  border-color: #31517f;
+  color: #dbeafe;
+}
+
+.course-materials-back-button:active {
+  transform: translateY(1px);
+}
+
+/* ============================================================
+   TITLE
+   ============================================================ */
 
 .course-materials-title-row {
   display: flex;
   align-items: center;
-
-  gap: 13px;
+  gap: 12px;
 
   color: #60a5fa;
-}
-
-.course-materials-title-row svg {
-  flex-shrink: 0;
 }
 
 .course-materials-title-row h1 {
   margin: 0;
 
-  color: #f8fafc;
+  color: #ffffff;
 
   font-size: 30px;
   font-weight: 700;
 
-  letter-spacing: -0.6px;
+  letter-spacing: -0.4px;
 }
 
-.course-materials-header > div > p {
-  margin: 8px 0 0 43px;
+.course-materials-header p {
+  margin: 9px 0 0;
 
-  color: #64748b;
+  color: #7186a8;
 
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-/* =========================================================
+/* ============================================================
    ERROR
-   ========================================================= */
+   ============================================================ */
 
 .materials-error {
-  max-width: 1200px;
-
-  margin: 0 auto 22px;
-
-  padding: 14px 17px;
-
+  width: 100%;
   box-sizing: border-box;
 
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 13px 16px;
+  margin-bottom: 22px;
 
+  border: 1px solid #63313e;
   border-radius: 10px;
 
-  background: rgba(239, 68, 68, 0.08);
-
-  color: #fca5a5;
+  background: #211521;
+  color: #fb7185;
 
   font-size: 14px;
 }
 
-/* =========================================================
+/* ============================================================
    LOADING
-   ========================================================= */
+   ============================================================ */
 
 .materials-loading {
-  min-height: 80vh;
+  min-height: 350px;
 
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
 
-  gap: 14px;
+  gap: 12px;
 
-  color: #64748b;
+  color: #7186a8;
 }
 
 .materials-loading p {
   margin: 0;
-
   font-size: 14px;
 }
 
@@ -130,100 +147,44 @@
   }
 }
 
-/* =========================================================
-   EMPTY STATE
-   ========================================================= */
-
-.materials-empty {
-  max-width: 1200px;
-
-  min-height: 300px;
-
-  margin: 0 auto;
-
-  display: flex;
-  flex-direction: column;
-
-  align-items: center;
-  justify-content: center;
-
-  padding: 35px;
-
-  box-sizing: border-box;
-
-  border: 1px dashed #334155;
-
-  border-radius: 16px;
-
-  background: #111827;
-
-  text-align: center;
-
-  color: #475569;
-}
-
-.materials-empty svg {
-  color: #475569;
-
-  margin-bottom: 10px;
-}
-
-.materials-empty h2 {
-  margin: 5px 0 7px;
-
-  color: #cbd5e1;
-
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.materials-empty p {
-  max-width: 500px;
-
-  margin: 0;
-
-  color: #64748b;
-
-  font-size: 13px;
-
-  line-height: 1.6;
-}
-
-/* =========================================================
+/* ============================================================
    MATERIALS GRID
-   ========================================================= */
+   ============================================================ */
 
 .materials-grid {
-  max-width: 1200px;
-
-  margin: 0 auto;
-
   display: grid;
 
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   gap: 18px;
 }
 
-/* =========================================================
+/* ============================================================
    MATERIAL CARD
-   ========================================================= */
+   ============================================================ */
 
 .material-card {
-  min-height: 250px;
+  min-width: 0;
 
-  display: flex;
-  flex-direction: column;
+  display: grid;
 
-  padding: 21px;
+  grid-template-columns:
+    50px
+    minmax(0, 1fr)
+    auto;
 
-  box-sizing: border-box;
+  align-items: center;
 
-  background: #111827;
+  gap: 16px;
 
-  border: 1px solid #1e293b;
+  padding: 20px;
 
-  border-radius: 15px;
+  border: 1px solid #263653;
+  border-radius: 14px;
+
+  background: #111a2c;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
 
   transition:
     transform 0.2s ease,
@@ -233,18 +194,18 @@
 }
 
 .material-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 
-  background: #131e30;
+  border-color: #31517f;
 
-  border-color: #334155;
+  background: #131f34;
 
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 9px 26px rgba(0, 0, 0, 0.24);
 }
 
-/* =========================================================
-   FILE ICON
-   ========================================================= */
+/* ============================================================
+   MATERIAL ICON
+   ============================================================ */
 
 .material-icon {
   width: 50px;
@@ -254,220 +215,517 @@
   align-items: center;
   justify-content: center;
 
-  margin-bottom: 17px;
-
+  border: 1px solid #1f3b65;
   border-radius: 11px;
 
-  background: rgba(59, 130, 246, 0.1);
-
-  border: 1px solid rgba(59, 130, 246, 0.18);
-
+  background: #142746;
   color: #60a5fa;
 }
 
-.material-icon svg {
-  stroke-width: 1.8;
-}
-
-/* =========================================================
-   CONTENT
-   ========================================================= */
+/* ============================================================
+   MATERIAL CONTENT
+   ============================================================ */
 
 .material-content {
-  flex: 1;
-
   min-width: 0;
-
-  display: flex;
-  flex-direction: column;
 }
 
 .material-content h2 {
-  margin: 0;
+  margin: 0 0 7px;
+
+  overflow: hidden;
 
   color: #f1f5f9;
 
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 650;
 
-  line-height: 1.35;
-
-  word-break: break-word;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .material-content p {
-  margin: 9px 0 0;
+  margin: 0 0 8px;
 
-  color: #94a3b8;
+  color: #7186a8;
 
   font-size: 13px;
-
   line-height: 1.55;
-
-  display: -webkit-box;
-
-  -webkit-line-clamp: 3;
-
-  -webkit-box-orient: vertical;
-
-  overflow: hidden;
 }
-
-/* =========================================================
-   FILE NAME
-   ========================================================= */
 
 .material-file-name {
   display: block;
 
-  margin-top: auto;
-
-  padding-top: 16px;
-
-  color: #64748b;
-
-  font-size: 11px;
-
-  line-height: 1.4;
-
   overflow: hidden;
 
-  text-overflow: ellipsis;
+  color: #536987;
 
+  font-size: 12px;
+
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* =========================================================
-   READ BUTTON
-   ========================================================= */
+/* ============================================================
+   MATERIAL READ BUTTON
+   ============================================================ */
 
 .material-read-button {
-  width: 100%;
+  min-height: 39px;
 
-  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 0 15px;
+
+  border: 1px solid #2854bb;
+  border-radius: 8px;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  white-space: nowrap;
+
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
+}
+
+.material-read-button:hover {
+  background: #2f6ff3;
+  border-color: #3978ed;
+
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+}
+
+.material-read-button:active {
+  transform: translateY(1px);
+}
+
+/* ============================================================
+   EMPTY MATERIALS
+   ============================================================ */
+
+.materials-empty {
+  min-height: 250px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 35px;
+
+  margin-bottom: 28px;
+
+  border: 1px solid #263653;
+  border-radius: 14px;
+
+  background: #111a2c;
+
+  color: #536987;
+
+  text-align: center;
+}
+
+.materials-empty svg {
+  color: #4f78aa;
+}
+
+.materials-empty h2 {
+  margin: 15px 0 7px;
+
+  color: #dbe5f4;
+
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.materials-empty p {
+  max-width: 480px;
+
+  margin: 0;
+
+  color: #7186a8;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   RESOURCE LINKS SECTION
+   ============================================================ */
+
+.resource-links-user-section {
+  margin-top: 32px;
+  margin-bottom: 28px;
+
+  overflow: hidden;
+
+  border: 1px solid #263653;
+  border-radius: 16px;
+
+  background: #111a2c;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* ============================================================
+   RESOURCE LINKS HEADER
+   ============================================================ */
+
+.resource-links-user-header {
+  padding: 22px 24px;
+
+  border-bottom: 1px solid #202e46;
+}
+
+.resource-links-user-title {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 13px;
+}
+
+.resource-links-user-icon {
+  width: 43px;
+  height: 43px;
+
+  flex: 0 0 43px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  gap: 8px;
+  border: 1px solid #1f3b65;
+  border-radius: 10px;
 
-  margin-top: 17px;
+  background: #142746;
+  color: #60a5fa;
+}
 
-  border: 1px solid #2563eb;
+.resource-links-user-title h2 {
+  margin: 0;
 
+  color: #f1f5f9;
+
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.resource-links-user-title p {
+  max-width: 650px;
+
+  margin: 5px 0 0;
+
+  color: #7186a8;
+
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* ============================================================
+   RESOURCE LINKS LIST
+   ============================================================ */
+
+.resource-links-user-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   RESOURCE LINK CARD
+   ============================================================ */
+
+.resource-link-user-card {
+  display: grid;
+
+  grid-template-columns:
+    34px
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 17px 24px;
+
+  border-bottom: 1px solid #202e46;
+
+  transition: background 0.2s ease;
+}
+
+.resource-link-user-card:last-child {
+  border-bottom: none;
+}
+
+.resource-link-user-card:hover {
+  background: #131f34;
+}
+
+/* ============================================================
+   RESOURCE LINK NUMBER
+   ============================================================ */
+
+.resource-link-user-number {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #263f66;
+  border-radius: 8px;
+
+  background: #142746;
+  color: #60a5fa;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   RESOURCE LINK CONTENT
+   ============================================================ */
+
+.resource-link-user-content {
+  min-width: 0;
+}
+
+.resource-link-user-title-row {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-bottom: 5px;
+
+  color: #60a5fa;
+}
+
+.resource-link-user-title-row h3 {
+  min-width: 0;
+
+  margin: 0;
+
+  overflow: hidden;
+
+  color: #e5edf8;
+
+  font-size: 14px;
+  font-weight: 650;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resource-link-user-url {
+  margin: 0;
+
+  overflow: hidden;
+
+  color: #5f7596;
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   RESOURCE OPEN BUTTON
+   ============================================================ */
+
+.resource-link-user-open {
+  min-height: 36px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 0 14px;
+
+  border: 1px solid #2854bb;
   border-radius: 8px;
 
   background: #2563eb;
-
   color: #ffffff;
 
   font-family: inherit;
-
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 650;
 
   cursor: pointer;
+
+  white-space: nowrap;
 
   transition:
     background 0.2s ease,
     border-color 0.2s ease,
-    transform 0.15s ease,
     box-shadow 0.2s ease;
 }
 
-.material-read-button:hover {
-  background: #1d4ed8;
+.resource-link-user-open:hover {
+  background: #2f6ff3;
+  border-color: #3978ed;
 
-  border-color: #1d4ed8;
-
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
-
-  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.22);
 }
 
-.material-read-button:active {
-  transform: translateY(0);
+/* ============================================================
+   EMPTY RESOURCE LINKS
+   ============================================================ */
+
+.resource-links-user-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 55px 25px;
+
+  color: #536987;
+
+  text-align: center;
 }
 
-.material-read-button svg {
-  stroke-width: 2;
+.resource-links-user-empty svg {
+  color: #4f78aa;
 }
 
-/* =========================================================
+.resource-links-user-empty h3 {
+  margin: 14px 0 6px;
+
+  color: #dbe5f4;
+
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.resource-links-user-empty p {
+  max-width: 430px;
+
+  margin: 0;
+
+  color: #7186a8;
+
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* ============================================================
    TABLET
-   ========================================================= */
+   ============================================================ */
 
-@media (max-width: 1050px) {
+@media (max-width: 900px) {
   .course-materials-page {
-    padding: 30px;
+    padding: 24px;
   }
 
   .materials-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 }
 
-/* =========================================================
+/* ============================================================
    MOBILE
-   ========================================================= */
+   ============================================================ */
 
-@media (max-width: 700px) {
+@media (max-width: 650px) {
   .course-materials-page {
-    padding: 24px 18px 35px;
+    padding: 20px;
   }
 
   .course-materials-title-row h1 {
     font-size: 25px;
   }
 
-  .course-materials-header > div > p {
-    margin-left: 0;
-
-    font-size: 13px;
-  }
-
-  .materials-grid {
-    grid-template-columns: 1fr;
-
-    gap: 14px;
-  }
-
-  .material-card {
-    min-height: 230px;
-
-    padding: 18px;
-  }
-}
-
-/* =========================================================
-   SMALL MOBILE
-   ========================================================= */
-
-@media (max-width: 430px) {
-  .course-materials-page {
-    padding: 20px 14px 30px;
-  }
-
-  .course-materials-title-row {
-    gap: 10px;
-  }
-
   .course-materials-title-row svg {
-    width: 25px;
-    height: 25px;
-  }
-
-  .course-materials-title-row h1 {
-    font-size: 22px;
+    width: 27px;
+    height: 27px;
   }
 
   .material-card {
-    padding: 16px;
+    grid-template-columns:
+      44px
+      minmax(0, 1fr);
+
+    gap: 12px;
+
+    padding: 17px;
   }
 
   .material-icon {
-    width: 45px;
-    height: 45px;
+    width: 44px;
+    height: 44px;
   }
+
+  .material-read-button {
+    grid-column: 2;
+
+    width: fit-content;
+  }
+
+  .resource-links-user-header {
+    padding: 19px;
+  }
+
+  .resource-link-user-card {
+    grid-template-columns:
+      32px
+      minmax(0, 1fr);
+
+    padding: 16px 19px;
+  }
+
+  .resource-link-user-open {
+    grid-column: 2;
+
+    width: fit-content;
+  }
+}
+
+/* ============================================================
+   SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 430px) {
+  .course-materials-page {
+    padding: 15px;
+  }
+
+  .material-card {
+    grid-template-columns:
+      42px
+      minmax(0, 1fr);
+  }
+
+  .material-read-button {
+    width: 100%;
+  }
+
+  .resource-link-user-open {
+    width: 100%;
+  }
+}
+.course-materials-title-row h1 {
+  color: #ffffff !important;
 }
