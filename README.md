@@ -102,6 +102,10 @@ VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```bash
 npm run dev
 ```
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
 ## Author
 
 **Vishnu Reddy** ([@vishnu-reddy18](https://github.com/vishnu-reddy18))
