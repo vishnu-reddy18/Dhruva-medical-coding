@@ -5,40 +5,65 @@ import adminRoutes from "./modules/admin/admin.routes";
 import userRoutes from "./modules/users/user.routes";
 import authRoutes from "./modules/auth/auth.routes";
 import dashboardRoutes from "./modules/dashboard/dashboard.routes";
-
 import materialsRoutes from "./modules/materials/materials.routes";
 import resourceLinksRoutes from "./modules/resource-links/resource-links.routes";
 
 const app = express();
 
-/*
- * ============================================================
- * ALLOWED FRONTEND ORIGINS
- * ============================================================
- *
- * Local development:
- * - Vite may run on 5173 or 5174
- *
- * Production:
- * - Existing Render frontend
- * ============================================================
- */
+/* ============================================================
+   ALLOWED FRONTEND ORIGINS
+   ============================================================
 
-const allowedOrigins = [
+   Local development:
+   - Vite may run on port 5173 or 5174
+
+   Production:
+   - FRONTEND_URL will contain the Cloudflare Pages URL
+   - Later it can be changed to the final custom domain
+
+   ============================================================ */
+
+const productionFrontendUrl = process.env.FRONTEND_URL;
+
+const allowedOrigins: string[] = [
   "http://localhost:5173",
   "http://localhost:5174",
-  "https://dhruva-medical-coding1.onrender.com",
+
+  ...(productionFrontendUrl ? [productionFrontendUrl] : []),
 ];
 
-/*
- * ============================================================
- * CORS
- * ============================================================
- */
+/* ============================================================
+   CORS
+   ============================================================ */
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: (origin, callback) => {
+      /*
+       * Requests without an Origin header can occur for:
+       * - Server-to-server requests
+       * - Health checks
+       * - Some development tools
+       */
+
+      if (!origin) {
+        return callback(null, true);
+      }
+
+      /*
+       * Allow only explicitly configured frontend origins.
+       */
+
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      /*
+       * Reject unknown frontend origins.
+       */
+
+      return callback(new Error("Not allowed by CORS"));
+    },
 
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 
@@ -48,29 +73,23 @@ app.use(
   }),
 );
 
-/*
- * ============================================================
- * JSON BODY PARSER
- * ============================================================
- */
+/* ============================================================
+   JSON BODY PARSER
+   ============================================================ */
 
 app.use(express.json());
 
-/*
- * ============================================================
- * ROOT
- * ============================================================
- */
+/* ============================================================
+   ROOT
+   ============================================================ */
 
 app.get("/", (_req, res) => {
   res.send("🚀 Secure Access Portal API Running");
 });
 
-/*
- * ============================================================
- * HEALTH CHECK
- * ============================================================
- */
+/* ============================================================
+   HEALTH CHECK
+   ============================================================ */
 
 app.get("/health", (_req, res) => {
   res.json({
@@ -79,11 +98,9 @@ app.get("/health", (_req, res) => {
   });
 });
 
-/*
- * ============================================================
- * API ROUTES
- * ============================================================
- */
+/* ============================================================
+   API ROUTES
+   ============================================================ */
 
 app.use("/api/v1/admin", adminRoutes);
 
@@ -95,17 +112,20 @@ app.use("/api/v1/dashboard", dashboardRoutes);
 
 app.use("/api/v1/materials", materialsRoutes);
 
-/*
- * ============================================================
- * RESOURCE LINKS
- * ============================================================
- *
- * Standalone links/resources.
- *
- * These are NOT associated with CourseMaterial.
- * ============================================================
- */
+/* ============================================================
+   RESOURCE LINKS
+   ============================================================
+
+   Standalone links/resources.
+
+   These are NOT associated with CourseMaterial.
+
+   ============================================================ */
 
 app.use("/api/v1/resource-links", resourceLinksRoutes);
+
+/* ============================================================
+   EXPORT
+   ============================================================ */
 
 export default app;

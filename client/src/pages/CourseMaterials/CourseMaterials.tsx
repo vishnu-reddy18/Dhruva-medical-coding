@@ -34,7 +34,9 @@ interface ResourceLink {
 export default function CourseMaterialsPage() {
   const navigate = useNavigate();
   function goBack() {
-    navigate(-1);
+    navigate("/user-dashboard", {
+      replace: true,
+    });
   }
   /*
    * ============================================================

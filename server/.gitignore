@@ -7,3 +7,8 @@ dist/
 
 *.log
 npm-debug.log*
+# AI assistant & local tooling files
+.agents/
+.claude/
+.windsurf/
+skills-lock.json

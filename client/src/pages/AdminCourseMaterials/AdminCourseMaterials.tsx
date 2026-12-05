@@ -12,7 +12,10 @@ import {
   Pencil,
   X,
   Plus,
+  ArrowLeft,
 } from "lucide-react";
+
+import { useNavigate } from "react-router-dom";
 
 import api from "../../services/api";
 import supabase from "../../services/supabase";
@@ -65,6 +68,8 @@ interface UploadUrlResponse {
  */
 
 export default function AdminCourseMaterials() {
+  const navigate = useNavigate();
+
   /*
    * ==========================================================
    * UPLOAD FORM STATE
@@ -120,13 +125,8 @@ export default function AdminCourseMaterials() {
    * ==========================================================
    */
 
-  /*
-   * ==========================================================
-   * EDIT RESOURCE LINK STATE
-   * ==========================================================
-   */
-
   const [editingLinkId, setEditingLinkId] = useState<string | null>(null);
+
   /*
    * ==========================================================
    * LINK LOADING STATE
@@ -144,6 +144,16 @@ export default function AdminCourseMaterials() {
   const [error, setError] = useState("");
 
   const [success, setSuccess] = useState("");
+
+  /*
+   * ==========================================================
+   * BACK TO ADMIN DASHBOARD
+   * ==========================================================
+   */
+
+  function handleBackToDashboard() {
+    navigate("/dashboard");
+  }
 
   /*
    * ==========================================================
@@ -846,10 +856,22 @@ export default function AdminCourseMaterials() {
           ==================================================== */}
 
       <div className="course-materials-header">
-        <div>
-          <h1>Course Materials</h1>
+        <div className="course-materials-header-left">
+          <button
+            type="button"
+            className="course-materials-back-button"
+            onClick={handleBackToDashboard}
+          >
+            <ArrowLeft size={18} />
 
-          <p>Upload and manage course PDF materials.</p>
+            <span>Back to Dashboard</span>
+          </button>
+
+          <div>
+            <h1>Course Materials</h1>
+
+            <p>Upload and manage course PDF materials.</p>
+          </div>
         </div>
       </div>
 

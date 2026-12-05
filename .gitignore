@@ -29,3 +29,8 @@ Thumbs.db
 
 # TypeScript
 *.tsbuildinfo
+# AI assistant & local tooling files
+.agents/
+.claude/
+.windsurf/
+skills-lock.json

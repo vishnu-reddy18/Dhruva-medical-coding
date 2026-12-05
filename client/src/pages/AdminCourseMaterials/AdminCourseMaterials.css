@@ -967,3 +967,52 @@
     width: 100%;
   }
 }
+/* ============================================================
+   BACK TO DASHBOARD
+   ============================================================ */
+
+.course-materials-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.course-materials-back-button {
+  width: fit-content;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 8px 12px;
+
+  border: 1px solid #304563;
+  border-radius: 8px;
+
+  background: #111d30;
+  color: #b9c9df;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.course-materials-back-button:hover {
+  background: #17263c;
+  border-color: #476589;
+  color: #ffffff;
+
+  transform: translateX(-2px);
+}
+
+.course-materials-back-button:active {
+  transform: translateX(0);
+}
