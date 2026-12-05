@@ -102,17 +102,6 @@ VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```bash
 npm run dev
 ```
-
-> Never commit `.env` files. They are already listed in `.gitignore`.
-
-## Roadmap
-
-- [ ] Rate limiting and failed-login tracking
-- [ ] Request validation with Zod
-- [ ] Automated tests for auth and role checks
-- [ ] Student progress tracking
-- [ ] Built-in practice quizzes
-
 ## Author
 
 **Vishnu Reddy** ([@vishnu-reddy18](https://github.com/vishnu-reddy18))
