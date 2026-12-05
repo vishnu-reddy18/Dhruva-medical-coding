@@ -6,11 +6,11 @@
 > Hosted on a free tier, so the first load may take up to a minute while the server wakes up.  
 > **Demo Student Login:** `demo_student` / `Demo@1234` *(read-only test account)*
 
-![Student DashBoard](docs/student-dashboard.png)
+![Student DashBoard](docs/student-dashboard.jpeg)
 
-![Admin DashBoard](docs/admin-dashboard.png)
+![Admin DashBoard](docs/admin-dashboard.jpeg)
 
-![Resources For Students](docs/Resources.png)
+![Resources for Students](docs/resources.jpeg)
 
 ## Why I built it
 
