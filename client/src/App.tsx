@@ -2,7 +2,6 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import LoginPage from "./pages/Login/LoginPage";
 
-import Home from "./pages/Home/Home";
 
 import DashboardPage from "./pages/Dashboard/DashboardPage";
 
@@ -43,7 +42,6 @@ function App() {
     PUBLIC
     ================================================== */}
 
-          <Route path="/" element={<Home />} />
 
           <Route path="/login" element={<LoginPage />} />
 
